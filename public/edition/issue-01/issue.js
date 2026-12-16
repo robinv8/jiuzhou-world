@@ -90,7 +90,7 @@ window.issueImage = path => window.issueFiles?.[path] || path
     const anchor=b.closest('footer')||$('#cover')
     english=!english
     document.documentElement.lang=english?'en':'zh-CN'
-    document.title=tr(['九州志 · 桂林，沿江入阳朔','Jiuzhou · Down the Li River to Yangshuo'])
+    document.title=tr(['九州志 · 山河万里，人间万象','Jiuzhou · Landscapes and Life in China'])
     copy.forEach(([el,pair])=>el.innerHTML=tr(pair))
     window.setAtlasLanguage(english)
     window.setHangzhouLanguage(english)
@@ -127,13 +127,13 @@ window.issueImage = path => window.issueFiles?.[path] || path
     const gl=p?.region.startsWith('广西')
     more.hidden=!(gl || p?.region.startsWith('浙江'))
     if(gl || !window.openHangzhou){
-      more.href=gl?'#guilin':'#hangzhou'
+      more.href=gl?(en?'/en/guilin/':'/guilin/'):'#hangzhou'
       more.onclick=null
     }else{
       more.href='#explore'
       more.onclick=e=>{e.preventDefault();window.openHangzhou()}
     }
-    more.textContent=gl?(en?'Read the cover story ↑':'读桂林封面故事 ↑'):(window.openHangzhou?(en?'Explore Hangzhou ↗':'读杭州故事 ↗'):(en?'Explore Hangzhou ↓':'读杭州故事 ↓'))
+    more.textContent=gl?(en?'Explore Guilin →':'走进桂林 →'):(window.openHangzhou?(en?'Explore Hangzhou ↗':'读杭州故事 ↗'):(en?'Explore Hangzhou ↓':'读杭州故事 ↓'))
   }
   new MutationObserver(connect).observe(atlas.querySelector('.at-title h3'),{childList:true})
   connect()

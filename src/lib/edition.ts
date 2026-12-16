@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 const pages = {
   'issue-01': {
     path: '/', cover: '04',
-    zh: ['九州志 · 桂林，沿江入阳朔', '从广西桂林的漓江出发，走进阳朔的峰林和兴坪古镇。翻阅各地摄影图集，探访山河之间的日常生活。'],
-    en: ['Jiuzhou · Down the Li River to Yangshuo', 'Explore China through photography, from the limestone peaks of Guilin and the streets of Xingping to the tea fields of Hangzhou.'],
+    zh: ['九州志 · 山河万里，人间万象', '从广西桂林的漓江出发，走进阳朔的峰林和兴坪古镇。翻阅各地摄影图集，探访山河之间的日常生活。'],
+    en: ['Jiuzhou · Landscapes and Life in China', 'Explore China through photography, from the limestone peaks of Guilin and the streets of Xingping to the tea fields of Hangzhou.'],
   },
   zhejiang: {
     path: '/zhejiang/', cover: 'zj-fuchun-dusk',

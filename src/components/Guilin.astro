@@ -1,0 +1,195 @@
+---
+interface Props { lang: 'zh' | 'en' }
+const { lang } = Astro.props
+const en = lang === 'en'
+const t = (zh:string, english:string) => en ? english : zh
+const base = en ? '/en' : ''
+const title = t('桂林 · 一江穿过城与山 · 九州志', 'Guilin · From the city to the hills along the Li River · Jiuzhou')
+const description = t('在桂林读独秀峰上的宋代石刻，尝一口卤菜粉，再沿漓江往南，到阳朔县兴坪镇看峰林，听码头上的山歌。',
+ 'Explore Guilin through a Song dynasty inscription, a bowl of rice noodles and a journey down the Li River to Xingping in Yangshuo County.')
+const url = 'https://jiuzhou.world' + base + '/guilin/'
+const chapters = [
+  ['city', t('城中水','City')], ['breakfast',t('米粉','Noodles')],
+  ['yangshuo',t('阳朔','Yangshuo')], ['xingping',t('兴坪','Xingping')]
+]
+const unsplash = {author:'Willian Justen de Vasconcellos',license:'Unsplash',terms:'https://unsplash.com/license'}
+const unknown = t('拍摄年份未详','Year unknown')
+const photos = [
+  {file:'gx-xianggong', label:t('阳朔 · 相公山日出','Sunrise at Xianggong Mountain, Yangshuo'), date:'2023',
+   alt:t('天刚亮，相公山下的漓江绕过村庄和峰丛。','At first light the Li curves around the hills below Xianggong Mountain.'),
+   author:'Rod Waddington', source:'https://commons.wikimedia.org/wiki/File:Sunrise_at_Xianggong,_China.jpg',
+   license:'CC BY-SA 2.0',terms:'https://creativecommons.org/licenses/by-sa/2.0/'},
+  {file:'guilin-towers',label:t('杉湖 · 日月双塔','Sun and Moon Pagodas, Shan Lake'),date:'2023.02.13',
+   alt:t('杉湖夜色里，一金一银两座塔倒映在水面。','Two illuminated pagodas cast gold and silver reflections on Shan Lake.'),
+   author:'YFS Visuals',source:'https://www.pexels.com/photo/sun-and-moon-pagodas-in-guilin-20073724/',
+   license:'Pexels',terms:'https://www.pexels.com/license/'},
+  {file:'guilin-mifen',label:t('空明西路 · 卤菜粉','Rice noodles on Kongming West Road'),date:'2024.08.28',
+   alt:t('米粉上铺着肉片、卤蛋和切碎的葱花。','Guilin rice noodles with sliced meat, a braised egg and chopped scallions.'),
+   author:'沈澄心',source:'https://commons.wikimedia.org/wiki/File:空明西路桂粉友记_卤菜粉.jpg',
+   license:'CC0 1.0',terms:'https://creativecommons.org/publicdomain/zero/1.0/'},
+  {file:'05',label:t('阳朔 · 兴坪浅滩','Shallows at Xingping, Yangshuo'),date:unknown,
+   alt:t('兴坪的浅滩边，竹林下停着一排筏子，远处有连绵的山峰。','Rafts sheltered by bamboo below the hills at Xingping.'),...unsplash,
+   source:'https://unsplash.com/photos/karst-mountains-rise-above-a-tranquil-river-with-bamboo-trees-uiLIZKss15Y'},
+  {file:'xingping',label:t('兴坪 · 老街','The old street in Xingping'),date:unknown,
+   alt:t('阳光从两排铺面之间照进兴坪老街，一位行人从摊位间走过。','A pedestrian walks between sunlit shopfronts in Xingping.'),...unsplash,
+   source:'https://unsplash.com/photos/a-person-stands-on-a-cobblestone-street-in-a-market-jmxti7RU-1Q'},
+  {file:'gx-karst', label:t('阳朔 · 江上灯火','A light on the Li River, Yangshuo'),date:'2024',
+   alt:t('夕阳勾出峰林轮廓，阳朔江面上有一盏小灯。','A small lantern on the water below the silhouetted hills of Yangshuo.'),
+   author:'MordechaiDaniel',source:'https://commons.wikimedia.org/wiki/File:Echos_of_the_Karst.jpg',
+   license:'CC BY-SA 4.0',terms:'https://creativecommons.org/licenses/by-sa/4.0/'}
+]
+const image = (n:number) => '/edition/images/' + photos[n].file + '.webp'
+const refs = [
+  [t('文化和旅游部 · 两江四湖与象山','Ministry of Culture and Tourism · Rivers and lakes'), 'https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35020'],
+  [t('人民日报海外版 · 桂林石刻','People’s Daily Overseas Edition · Stone inscriptions'), 'https://paper.people.com.cn/rmrbhwb/html/2014-09/23/content_1481008.htm'],
+  [t('中国非物质文化遗产网 · 桂林米粉制作技艺','China Intangible Cultural Heritage · Rice noodles'), 'https://www.ihchina.cn/Article/Index/detail?id=23596'],
+  [t('人民日报海外版 · 桂林晨粉记','People’s Daily Overseas Edition · Breakfast in Guilin'), 'https://paper.people.com.cn/rmrbhwb/pad/content/202609/05/content_30179323.html'],
+  [t('联合国教科文组织 · 中国南方喀斯特','UNESCO · South China Karst'), 'https://whc.unesco.org/en/list/1248/'],
+  [t('人民网广西频道 · 兴坪山歌','People’s Daily Guangxi · Folk songs in Xingping'), 'https://gx.people.com.cn/n2/2025/0606/c229260-41251817.html'],
+  [t('交通运输部 · 漓江航道','Ministry of Transport · The Li River waterway'), 'https://www.mot.gov.cn/xinwen/jiaotongyaowen/202610/t20261021_4226351.html']
+]
+---
+<!doctype html>
+<html lang={en?'en':'zh-CN'}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="canonical" href={url}/>
+  <link rel="alternate" hreflang="en" href="https://jiuzhou.world/en/guilin/"/>
+  <link rel="alternate" hreflang="zh-CN" href="https://jiuzhou.world/guilin/"/>
+  <link rel="alternate" hreflang="x-default" href="https://jiuzhou.world/guilin/"/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={url}/>
+  <meta property="og:image" content={'https://jiuzhou.world'+image(0)}/>
+  <link rel="stylesheet" href="/edition/guilin.css"/>
+</head>
+<body id="top">
+<main>
+ <section class="hero">
+  <img src={image(0)} fetchpriority="high" alt={photos[0].alt}/>
+  <header>
+   <a class="brand" href={base+'/'}>JIUZHOU</a>
+   <nav aria-label={t('桂林章节','Guilin sections')}>{chapters.map(([id,label])=><a href={'#'+id}>{label}</a>)}</nav>
+   <a class="swap" hreflang={en?'zh-CN':'en'} href={en?'/guilin/':'/en/guilin/'}>{t('EN','中文')}</a>
+  </header>
+  <div class="name">
+   <h1 lang="zh-CN">桂林</h1>
+   <span lang="zh-CN">一江穿过城与山<b>桂</b></span>
+   <em lang="en">Guilin</em>
+  </div>
+  <div class="hero-end">
+   <button data-photo="0" aria-haspopup="dialog">{photos[0].label}　↗</button>
+   <a href="#city" aria-label={t('向下阅读','Read on')}>↓</a>
+   <span>{t('广西　／　桂林','Guangxi · China')}</span>
+  </div>
+ </section>
+ <div class="lead paper">
+   <p>{t('在广西东北部，漓江穿过桂林城区，往南流进阳朔县。阳朔是桂林下辖的县，兴坪是阳朔县的一座江边小镇。站在相公山上，天还没全亮，最先看清的是江水转弯的地方。','In northeastern Guangxi, the Li River flows through the city of Guilin and south into Yangshuo County. Xingping is a riverside town in that county. From Xianggong Mountain, the first thing you can make out before sunrise is the bend in the river.')}</p>
+ </div>
+ <section class="pair paper" id="city">
+   <figure>
+    <button data-photo="1" aria-haspopup="dialog"><img src={image(1)} alt={photos[1].alt} loading="lazy"/></button>
+    <figcaption>{photos[1].label}　·　2023 <a href={photos[1].source} target="_blank" rel="noopener">© YFS Visuals ↗</a></figcaption>
+   </figure>
+   <article>
+    <small><i>01</i>{t('桂林城中','In the city')}</small>
+    <h2>{t('湖里有两座塔','Two pagodas in the water')}</h2>
+    <p>{t('天黑以后，杉湖上先看得清两道光，一道金，一道银。视线沿着倒影往上走，才看到岸边的树和树后的日月双塔。','After dark, two streaks of light stand out on Shan Lake. Follow the gold and silver reflections up past the trees to the Sun and Moon Pagodas.')}</p>
+    <p>{t('杉湖和榕湖、桂湖、木龙湖连成一串，又与漓江、桃花江相通。这就是桂林人说的“两江四湖”。漓江与桃花江相遇的地方，象鼻山把长鼻子探进水里。','Locals call these waterways the Two Rivers and Four Lakes. The Li and Taohua rivers link up with Shan, Rong, Gui and Mulong lakes around the city. Where the rivers meet, the long trunk of Elephant Trunk Hill dips into the water.')}</p>
+   </article>
+ </section>
+ <aside class="inscription paper">
+    <div><span lang="zh-CN">桂林山水甲天下</span>{en&&<em>Guilin’s hills and waters are the finest under heaven.</em>}</div>
+    <p>{t('这句熟悉的诗，原来是说给一群即将远行的人听的。南宋的王正功在鹿鸣宴上写诗，为赴京赶考的士人送行。1983 年，文物工作者在桂林独秀峰读书岩清理石刻时，重新发现了这首诗。','Wang Zhenggong wrote this line in the Southern Song dynasty for scholars about to leave for the imperial examinations. In 1983, heritage workers cleaning an inscription at Dushu Rock on Solitary Beauty Peak rediscovered the poem.')}</p>
+ </aside>
+ <section class="pair paper reverse" id="breakfast">
+   <figure>
+    <button data-photo="2" aria-haspopup="dialog"><img src={image(2)} alt={photos[2].alt} loading="lazy"/></button>
+    <figcaption>{photos[2].label}　·　2024 <a href={photos[2].source} target="_blank" rel="noopener">{t('摄影　沈澄心','Photo by 沈澄心')} ↗</a></figcaption>
+   </figure>
+   <article>
+    <small><i>02</i>{t('桂林早饭','Breakfast in Guilin')}</small>
+    <h2>{t('汤，留到后半碗','Save the broth for later')}</h2>
+    <p>{t('点一份卤菜粉，端上桌时，粉几乎是干的。筷子从底下挑起来，把卤水一圈圈拌开。锅烧的脆皮还没泡软，正好咬一口。有人吃到一半才去添汤，一碗粉就有了两种吃法。','Order lucai fen and the noodles arrive almost dry. Lift them from the bottom to coat each strand with the seasoned braising liquid. If you have guoshao, try the pork while the skin still crackles. Some diners add hot broth halfway through.')}</p>
+    <p>{t('粉店的功夫，一半在粉，一半在卤。米要浸泡、磨浆、发酵。卤水里放多少八角、肉桂，要不要加罗汉果，各家都有自己的分寸。2021 年，桂林米粉制作技艺列入国家级非物质文化遗产代表性项目名录。','Making the noodles takes soaking, grinding and fermenting the rice. Each shop has its own balance of star anise, cinnamon and sometimes monk fruit in the sauce. In 2021, China added the craft of making Guilin rice noodles to its national list of intangible cultural heritage.')}</p>
+   </article>
+ </section>
+ <section id="yangshuo">
+   <div class="paper reading">
+    <small><i>03</i>{t('顺流到阳朔','Downriver to Yangshuo')}</small>
+    <h2>{t('看山，先看山脚','Look at the foot of the hills')}</h2>
+    <p>{t('远处的山尖挤在一起，船转过弯，山与山之间忽然露出一片田。分辨桂林的两种山，可以把目光往下移。几座峰共用一片连起来的山脚，叫峰丛。平地把一座座山分开，就能看见峰林。','From upstream, the summits seem packed together. Round a bend and a field opens up between them. Look down at their bases. Peaks that share a rocky base form a cluster, or fengcong. Where level ground separates the towers, the formation is called fenglin, a forest of peaks.')}</p>
+   </div>
+   <figure class="bend">
+    <button data-photo="3" aria-haspopup="dialog"><img src={image(3)} alt={photos[3].alt} loading="lazy"/></button>
+    <figcaption class="paper">{photos[3].label} <a href={photos[3].source} target="_blank" rel="noopener">© {photos[3].author} ↗</a></figcaption>
+   </figure>
+ </section>
+ <section id="xingping" class="paper">
+  <div class="reading">
+    <small><i>04</i>{t('阳朔县 · 兴坪镇','Xingping, Yangshuo County')}</small>
+    <h2>{t('从老街走到江面','From the old street to the river')}</h2>
+  </div>
+  <div class="diptych">
+    {[4,5].map((n,i)=><figure>
+      <button data-photo={n} aria-haspopup="dialog"><img src={image(n)} alt={photos[n].alt} loading="lazy"/></button>
+      <figcaption>{photos[n].label} <a href={photos[n].source} target="_blank" rel="noopener">© {photos[n].author} ↗</a></figcaption>
+      <h3>{i===0?t('老街上的山歌','Folk songs on the old street'):t('江面上少了一种声音','A quieter passage')}</h3>
+      <p>{i===0?t('兴坪老街的屋檐靠得近，走到铺子跟前，才能看清一块块招牌。2025 年 6 月 5 日，一场山歌活动从这里唱到漓江上，又唱进了渔村。活动收尾时，歌手、村民和游客又在村里对起了歌。','The eaves along Xingping’s old street draw close together above the shop signs. On 5 June 2025, a folk singing event moved from this street onto the Li and into a fishing village. By the end, villagers and visitors were singing back to the performers.'):t('白天在漓江上，两条游览排筏擦身而过，听到的马达声和从前不同了。2026 年 10 月，交通运输部网站报道，漓江游览排筏已经全部换成纯电动力。如今水面还划出了排筏专用的航道。','There is a change you can hear on the Li. In October 2026, China’s Ministry of Transport reported that the sightseeing rafts had all switched from fuel to electric power. They also have a channel of their own, separate from the tour boats.')}</p>
+    </figure>)}
+  </div>
+ </section>
+</main>
+<div class="paper endnotes">
+ <details id="sources">
+  <summary>{t('文字出处与图版','Sources and photography')}</summary>
+  <p>{t('照片按版面裁切，点开可看完整画幅。街市与江面照片记录当地景象，拍摄时间与文中事件并不对应。','Open a photograph for the full frame. The street and river photographs show the locations, not the specific events described.')}</p>
+  <div class="refs">
+   <div>{refs.map(([label,link])=><a href={link} target="_blank" rel="noopener">{label} ↗</a>)}</div>
+   <div>{photos.map(p=><div><a href={p.source} target="_blank" rel="noopener">{p.label} · {p.date} · {p.author} ↗</a> <a href={p.terms} target="_blank" rel="noopener">{p.license}</a></div>)}</div>
+  </div>
+ </details>
+ <footer><a href={base+'/#guilin'}>{t('← 回看漓江','← Li River photographs')}</a><a href={base+'/#china'}>{t('山河图录','More places')}</a><a href={base+'/contribute/?from=guilin'}>{t('摄影投稿','Photo submissions')}</a><a href="#top">{t('回到页首 ↑','Top ↑')}</a></footer>
+ <div class="contact"><a href="mailto:hello@jiuzhou.world">hello@jiuzhou.world</a></div>
+</div>
+<dialog aria-label={t('桂林图集','Guilin gallery')}>
+ <button class="close" aria-label={t('关闭','Close')} autofocus>×</button>
+ {photos.map((p,n)=><figure hidden>
+  <img data-src={image(n)} alt={p.alt}/>
+  <figcaption><span>{p.label} · {p.date}</span><span><a href={p.source} target="_blank" rel="noopener">{p.license==='CC0 1.0' ? t('摄影','Photo by') : '©'} {p.author} ↗</a>　<a href={p.terms} target="_blank" rel="noopener">{p.license} ↗</a></span></figcaption>
+ </figure>)}
+ <div class="controls"><button aria-label={t('上一张','Previous')}>←</button><span aria-live="polite"></span><button aria-label={t('下一张','Next')}>→</button></div>
+</dialog>
+<script>
+ const gallery = document.querySelector('dialog')!
+ const pictures = Array.from(gallery.querySelectorAll('figure'))
+ let index = 0
+ function show(n:number) {
+   index = (n + pictures.length) % pictures.length
+   pictures.forEach((el,i) => { el.hidden = i !== index })
+   const img = pictures[index].querySelector('img')!
+   if (!img.src) img.src = img.dataset.src!
+   gallery.querySelector('.controls span')!.textContent = (index+1) + ' / ' + pictures.length
+   if (!gallery.open) gallery.showModal()
+ }
+ for (const button of document.querySelectorAll<HTMLButtonElement>('[data-photo]')) {
+   button.onclick = () => show(Number(button.dataset.photo))
+ }
+ const [prev,next] = gallery.querySelectorAll<HTMLButtonElement>('.controls button')
+ prev.onclick = () => show(index-1)
+ next.onclick = () => show(index+1)
+ gallery.onkeydown = event => {
+   if (event.key === 'ArrowLeft') show(index-1)
+   if (event.key === 'ArrowRight') show(index+1)
+ }
+ gallery.querySelector<HTMLButtonElement>('.close')!.onclick = () => gallery.close()
+ const swap = document.querySelector<HTMLAnchorElement>('.swap')!
+ swap.onclick = () => { swap.hash = location.hash }
+</script>
+</body>
+</html>

@@ -1,22 +1,22 @@
-# 九州志第一期图版
+# 九州志图版
 
 网页使用缩放和压缩后的 WebP 副本，排版中部分照片裁切显示。最后一栏为转换前文件的 SHA-256 前 12 位。另有 AI 示意图 specimens.webp、longjing.webp 与 autumn.webp，已在页面说明。
 
 | 图版 | 页面 | 作者与出处 | 许可 | 原图指纹 |
 | --- | --- | --- | --- | --- |
 | [04.jpg](../public/edition/images/04.webp) | 首页 | [Willian Justen de Vasconcellos](https://unsplash.com/photos/karst-mountains-and-river-near-a-village-at-sunrise-vG6-pbX7024) | [Unsplash](https://unsplash.com/license) | b43552de7d6a |
-| [05.jpg](../public/edition/images/05.webp) | 首页 | [Willian Justen de Vasconcellos](https://unsplash.com/photos/karst-mountains-rise-above-a-tranquil-river-with-bamboo-trees-uiLIZKss15Y) | [Unsplash](https://unsplash.com/license) | 4087725871bd |
+| [05.jpg](../public/edition/images/05.webp) | 首页、桂林 | [Willian Justen de Vasconcellos](https://unsplash.com/photos/karst-mountains-rise-above-a-tranquil-river-with-bamboo-trees-uiLIZKss15Y) | [Unsplash](https://unsplash.com/license) | 4087725871bd |
 | [06.jpg](../public/edition/images/06.webp) | 首页 | [Anthony Maw](https://unsplash.com/photos/mountains-and-river-under-a-cloudy-sky-H9HAjRoWNgI) | [Unsplash](https://unsplash.com/license) | a91fe6c88ddb |
-| [xingping.jpg](../public/edition/images/xingping.webp) | 首页 | [Willian Justen de Vasconcellos](https://unsplash.com/photos/a-person-stands-on-a-cobblestone-street-in-a-market-jmxti7RU-1Q) | [Unsplash](https://unsplash.com/license) | 67c483aee84b |
+| [xingping.jpg](../public/edition/images/xingping.webp) | 首页、桂林 | [Willian Justen de Vasconcellos](https://unsplash.com/photos/a-person-stands-on-a-cobblestone-street-in-a-market-jmxti7RU-1Q) | [Unsplash](https://unsplash.com/license) | 67c483aee84b |
 | [jingdezhen.jpg](../public/edition/images/jingdezhen.webp) | 首页 | [jason hu](https://unsplash.com/photos/aerial-view-of-a-traditional-village-by-the-water-bQ2iVLMxCAE) | [Unsplash](https://unsplash.com/license) | 5b5f22df42b8 |
-| [gx-xianggong.jpg](../public/edition/images/gx-xianggong.webp) | 首页 | [Rod Waddington](https://commons.wikimedia.org/wiki/File%3ASunrise_at_Xianggong%2C_China.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | d3077cac3cff |
+| [gx-xianggong.jpg](../public/edition/images/gx-xianggong.webp) | 首页、桂林 | [Rod Waddington](https://commons.wikimedia.org/wiki/File%3ASunrise_at_Xianggong%2C_China.jpg) | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) | d3077cac3cff |
 | [yn-kawagarbo.webp](../public/edition/images/yn-kawagarbo.webp) | 首页 | [瑞丽江的河水](https://commons.wikimedia.org/wiki/File:%E5%8D%A1%E7%93%A6%E6%A0%BC%E5%8D%9A%E5%B3%B0_-_2025-05-10_IMG_3511.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 12aa61f54ede |
 | [gs-mingsha.jpg](../public/edition/images/gs-mingsha.webp) | 首页 | [David Stanley](https://commons.wikimedia.org/wiki/File:Mingsha_Sand_Dunes_%2840098545980%29.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | 18119dd118f4 |
 | [ah-huangshan.webp](../public/edition/images/ah-huangshan.webp) | 首页 | [Dcpeets（Darren Peets）](https://commons.wikimedia.org/wiki/File%3AHuangshan_at_sunrise_in_winter_1.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 411960e13dfb |
 | [zj-qiandao-meifeng.jpg](../public/edition/images/zj-qiandao-meifeng.webp) | 首页、浙江 | [EditQ](https://commons.wikimedia.org/wiki/File:梅峰岛上看千岛湖.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | bad101e22825 |
 | [zj-westlake-willows.jpg](../public/edition/images/zj-westlake-willows.webp) | 首页、浙江 | [Yinweichen](https://commons.wikimedia.org/wiki/File:Sunset_with_Willow_and_Boats_on_West_Lake.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 5777a08a3af1 |
 | [zj-jianglang-reflection.jpg](../public/edition/images/zj-jianglang-reflection.webp) | 首页、浙江 | [Zhangzhugang](https://commons.wikimedia.org/wiki/File:Jiangshan_Jianglangshan_2016.11.19_16-55-01.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 128c1df08565 |
-| [gx-karst.jpg](../public/edition/images/gx-karst.webp) | 首页 | [MordechaiDaniel](https://commons.wikimedia.org/wiki/File:Echos_of_the_Karst.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 2cd23ebb7b26 |
+| [gx-karst.jpg](../public/edition/images/gx-karst.webp) | 首页、桂林 | [MordechaiDaniel](https://commons.wikimedia.org/wiki/File:Echos_of_the_Karst.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 2cd23ebb7b26 |
 | [zj-fuchun-dusk.jpg](../public/edition/images/zj-fuchun-dusk.webp) | 首页、浙江 | [方的1P](https://commons.wikimedia.org/wiki/File:Sunset_in_Fuchun_River_Conflunce.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | a831e1e9864c |
 | [zj-town-wuzhen.jpg](../public/edition/images/zj-town-wuzhen.webp) | 首页、浙江 | [Nablazzz](https://commons.wikimedia.org/wiki/File:Wuzhen_town_4.JPG) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | 6a6b3c37669e |
 | [hz-longjing-tea.jpg](../public/edition/images/hz-longjing-tea.webp) | 首页、浙江 | [Peter K Burian](https://commons.wikimedia.org/wiki/File:Longjing_Tea_field,_Dragon_Well_area,_Meijiawu_China.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 7388eada57b9 |
@@ -63,3 +63,5 @@
 | [canopy.jpg](../public/edition/images/canopy.webp) | 青山湖 | [vista pan](https://unsplash.com/photos/sunlight-filters-through-a-dense-bamboo-forest-eujJBI0Bmy0) | [Unsplash](https://unsplash.com/license) | 395ff3bb12b0 |
 | [waterbird.jpg](../public/edition/images/waterbird.webp) | 青山湖 | [Wang.QG](https://www.inaturalist.org/photos/450789486) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | c66a35b95d7d |
 | [pair.jpg](../public/edition/images/pair.webp) | 青山湖 | [Wang.QG](https://www.inaturalist.org/photos/450789485) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2182a1f14fd1 |
+| [Sun and Moon Pagodas in Guilin](../public/edition/images/guilin-towers.webp) | 桂林 | [YFS Visuals](https://www.pexels.com/photo/sun-and-moon-pagodas-in-guilin-20073724/) | [Pexels License](https://www.pexels.com/license/) | e3cf61519059 |
+| [空明西路桂粉友记 卤菜粉](../public/edition/images/guilin-mifen.webp) | 桂林 | [沈澄心](https://commons.wikimedia.org/wiki/File:%E7%A9%BA%E6%98%8E%E8%A5%BF%E8%B7%AF%E6%A1%82%E7%B2%89%E5%8F%8B%E8%AE%B0_%E5%8D%A4%E8%8F%9C%E7%B2%89.jpg) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | ebd14bd68431 |

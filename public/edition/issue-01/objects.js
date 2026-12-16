@@ -179,6 +179,12 @@
       text.append(title,body)
     }
     text.append(link(copy.source[2],tr(copy.source)))
+    if(current===0){
+      const city=document.createElement('a')
+      city.href=language?'/en/guilin/#breakfast':'/guilin/#breakfast'
+      city.textContent=tr(['走进桂林的米粉店 →','Inside a Guilin noodle shop →'])
+      text.append(document.createElement('br'),city)
+    }
     if(current===1){
       const more = document.createElement('button')
       more.textContent=tr(['再读杭州的街市与西湖 →','More stories from Hangzhou →'])

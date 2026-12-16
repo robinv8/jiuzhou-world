@@ -26,7 +26,7 @@
     <header class="mast">
       <a href="#top" class="brand">JIUZHOU</a>
       <nav>
-        <a href="#guilin" class="navFirst" data-en="Guilin">本期故事</a>
+        <a href="{{base}}/guilin/" class="navFirst" data-en="Guilin">走进桂林</a>
         <a href="#china" data-en="Places">山河图录</a>
         <a href="#explore" data-en="Stories">人间万象</a>
         <button class="aboutBtn" data-en="About">关于</button>
@@ -39,10 +39,10 @@
     </div>
     <div class="coverFoot">
       <div class="caption">
-        <a href="#guilin" data-en="Yangshuo · Guilin, Guangxi">广西 · 桂林 · 阳朔</a>
+        <a href="{{base}}/guilin/#xingping" data-en="Yangshuo · Guilin, Guangxi ↗">广西 · 桂林 · 阳朔 ↗</a>
         <a class="by" data-credit="0" target="_blank" rel="noopener"></a>
       </div>
-      <a href="#guilin" class="down"><span data-en="Follow the river">沿江入卷</span><svg viewBox="0 0 18 34" aria-hidden="true"><path d="M9 0v32m-7-8 7 8 7-8"/></svg></a>
+      <a href="#guilin" class="down"><span data-en="Follow the river">沿江而下</span><svg viewBox="0 0 18 34" aria-hidden="true"><path d="M9 0v32m-7-8 7 8 7-8"/></svg></a>
       <button data-photo="0" class="collection">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H2V3h17v3M6 7h16v14H6ZM6 17l5-5 5 5 2-2 4 4"/><circle cx="18" cy="11" r="1.1"/></svg>
         <span data-en="Photo essay">漓江图集</span><em>03</em>
@@ -55,7 +55,7 @@
 
  <section id="guilin" aria-labelledby="glTitle">
    <div class="preface">
-     <div class="overline"><span data-en="GUILIN　／　GUANGXI">第一期　　广西 · 桂林</span></div>
+     <div class="overline"><span data-en="GUILIN　／　GUANGXI">广西　／　桂林</span></div>
      <h2 id="glTitle" data-en="Down the Li River to Yangshuo">沿着漓江去阳朔</h2>
      <p data-en="From a distance, the hills south of Guilin seem to form a wall. Around the bend, fields and villages spread out along the riverbanks.">从桂林顺着漓江往南，远山连成一堵墙。江水在峰林间拐弯，两岸的田地和村落渐渐铺开。</p>
      <a class="into" href="#xingping" aria-label="走进兴坪 / Continue to Xingping"><svg width="24" height="33" viewBox="0 0 24 33"><path d="M12 1v30m-7-7 7 7 7-7"/></svg></a>
@@ -74,6 +74,7 @@
  <div id="verse">
    <div class="overline" data-en="GUILIN　／　LI RIVER">桂林　／　漓江</div>
    <p data-en="The hills fade. The river goes on.">山色渐远，江水还长。</p>
+   <a class="city-entry" href="{{base}}/guilin/" data-en="Explore Guilin →">走进桂林　→</a>
  </div>
  <section id="closing" aria-labelledby="lastTitle">
    <img src="/edition/images/06.webp" class="riverPhoto" alt="逆光中的漓江与峰林" loading="lazy" decoding="async">
@@ -99,10 +100,13 @@
    </button>
    <a class="sample-credit" target="_blank" rel="noopener"></a>
   </div>
-  <a class="go-province" href="{{base}}/zhejiang/" data-en="Explore Zhejiang →">走进浙江　→</a>
+  <div class="place-guides">
+   <a href="{{base}}/guilin/" data-en="Guilin →">走进桂林　→</a>
+   <a class="go-province" href="{{base}}/zhejiang/" data-en="Zhejiang →">走进浙江　→</a>
+  </div>
  </div>
 </section>
-<section id="explore" class="cabinet teagarden" data-start="1" aria-labelledby="explore-title">
+<section id="explore" class="cabinet teagarden" data-start="0" aria-labelledby="explore-title">
  <div class="object-wrap">
    <header class="object-head">
      <div>
@@ -160,6 +164,7 @@
 
 </dialog>
 <nav id="volumes" class="wrap" aria-label="继续阅读 / Keep reading">
+ <a href="{{base}}/guilin/" data-en="Guilin">桂林</a>
  <a href="{{base}}/zhejiang/" data-en="Zhejiang">浙江十一城</a>
  <a href="{{base}}/hangzhou/" data-en="Hangzhou">杭州</a>
  <a href="{{base}}/hangzhou/linan/" data-en="Lin’an">临安</a>
@@ -185,9 +190,9 @@
 <dialog id="about" aria-labelledby="aboutHeading">
   <button type="button" class="close" aria-label="关闭 / Close">×</button>
   <h2 id="aboutHeading" data-en="About Jiuzhou">关于九州志</h2>
-  <p data-en="Jiuzhou explores China one place at a time. Follow a river, step into a kitchen or compare a city street today with the same city decades ago. A different landscape opens each issue.">九州志从一方水土出发，带你认识中国。每期翻开一处山河，沿途看城与乡、读旧影，也尝一尝当地的饭菜。</p>
-  <h3 data-en="Issue 01 · Guilin, Guangxi">第一期　广西桂林</h3>
-  <p data-en="The three photographs in this issue come from Unsplash. Display crops vary by screen. The photo viewer shows the full frame. The landscape albums and local stories include individual credits and licences.">本期漓江图集选用三幅 Unsplash 摄影作品，页面随屏幕裁切，图集保留完整画幅。山河图录与人间万象的作者、许可和原作见各图图注或大图。</p>
+  <p data-en="Jiuzhou explores China one place at a time. Follow a river, step into a kitchen or compare a city street today with the same city decades ago.">九州志从一方水土出发，带你认识中国。循着一条河看城与乡，沿着一条老街找寻旧影，也坐下来尝一尝当地的饭菜。</p>
+  <h3 data-en="Li River photographs · Guilin, Guangxi">漓江图集　广西桂林</h3>
+  <p data-en="The three Li River photographs come from Unsplash. Display crops vary by screen. The photo viewer shows the full frame. The landscape albums and local stories include individual credits and licences.">漓江图集选用三幅 Unsplash 摄影作品，页面随屏幕裁切，图集保留完整画幅。山河图录与人间万象的作者、许可和原作见各图图注或大图。</p>
   <p data-en="The field guide pairs documentary photographs with AI-generated illustrations of everyday objects. The drawings do not reproduce specific historical artefacts.">风物图鉴采用实景摄影，物件为 AI 生成的示意插画，未复刻具体藏品。</p>
   <div id="sources"></div>
   <a href="https://unsplash.com/license" target="_blank" rel="noopener" data-en="Unsplash licence ↗">Unsplash 使用许可 ↗</a>

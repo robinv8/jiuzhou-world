@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 
 const site = 'https://jiuzhou.world'
 const read = file => readFileSync(file, 'utf8')
-const pages = ['/', '/zhejiang/', '/hangzhou/', '/hangzhou/linan/', '/topics/qingshan-lake/']
+const pages = ['/', '/guilin/', '/zhejiang/', '/hangzhou/', '/hangzhou/linan/', '/topics/qingshan-lake/']
 const sitemap = read('dist/sitemap-0.xml')
 const credits = read('src/edition-credits.md')
 const files = readdirSync('dist/edition', { recursive: true })
@@ -22,6 +22,11 @@ for (const locale of ['', '/en']) {
     for (const path of pages) {
         const url = site + locale + path
         const html = read('dist' + locale + path + 'index.html')
+        if (path === '/') {
+            assert(!/第一期|每期|本期|期刊|this issue|each issue|issue 0\d/i.test(html))
+            assert(html.includes('href="' + locale + '/guilin/"'))
+            assert(html.includes('/edition/images/04.webp'))
+        }
         assert(html.includes(`rel="canonical" href="${url}"`), url)
         assert(sitemap.includes('<loc>' + url + '</loc>'), 'Sitemap missing ' + url)
         assert(!/file:\/\/|localhost|\{\{|\.\.\/public|\/editorial\//.test(html), url)

@@ -1,6 +1,4 @@
-.go-province {display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.5em 1.25em;color:var(--paper);background:#184137;font-size:clamp(16px,1.18vw,21px);letter-spacing:.06em}
-.go-province:lang(en){letter-spacing:0}
-.go-province:hover{background:#24564a;text-decoration:none}
-.folio .go-province{justify-self:start;margin-top:1.4em}
-#atlasShelf .go-province{color:var(--red);background:none;padding:0}
-@media(max-width:760px){.folio .go-province{justify-self:stretch;margin-top:1em}}
+.place-guides{display:flex;flex-wrap:wrap;align-items:center;gap:.2em 1.4em;margin-top:1.2em}
+.place-guides a{display:inline-flex;align-items:center;min-height:44px;padding:0;background:transparent;color:var(--red);border-bottom:1px solid currentColor;font-size:clamp(15px,1.17vw,21px);margin:0}
+.place-guides a:hover{color:var(--ink);background:transparent;text-decoration:none}
+.place-guides a:lang(en){letter-spacing:0}
