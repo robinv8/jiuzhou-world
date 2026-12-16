@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172c20">
+{{metadata}}
+<link rel="stylesheet" href="/edition/zhejiang/zhejiang.css">
+<link rel="stylesheet" href="/edition/hangzhou/city.css">
+<link rel="stylesheet" href="/edition/qingshan/lake.css">
+<link rel="stylesheet" href="/edition/contribute/photos.css">
+<link rel="stylesheet" href="/edition/reading.css">
+</head>
+<body id="top">
+<main>
+ <section id="cover" aria-labelledby="name">
+  <img class="real" src="/edition/images/rays.webp" fetchpriority="high" alt="">
+  <header>
+   <div class="crumb"><a class="brand" href="{{base}}/">JIUZHOU</a><a href="{{base}}/hangzhou/linan/#qingshan" data-en="Lin’an">临安</a></div>
+   <nav>
+    <a href="#basin" data-en="Lake">成湖</a>
+    <a href="#planting" data-en="Planting">种树</a>
+    <a href="#colours" data-en="Colours">林色</a>
+    <a href="#watch" data-en="Birdlife">观鸟</a>
+    <a href="#bank" data-en="Lakeside">沿岸</a>
+    <button class="language" data-en="中文">EN</button>
+    <button class="menu" aria-label="目录 / Contents" aria-controls="contents" aria-expanded="false"><svg viewBox="0 0 28 18"><path d="M1 4h26M1 13h26"/></svg></button>
+   </nav>
+   <div id="contents" hidden></div>
+  </header>
+  <div class="lake-title">
+   <h1 id="name" lang="zh-CN">青山湖</h1>
+   <div lang="zh-CN">水上森林的来处<b>杭</b></div>
+   <em>Qingshan Lake</em>
+  </div>
+  <div class="hero-foot">
+   <button data-full="rays" class="hero-caption" data-en="Light on water ↗">浮萍上的光　↗</button>
+   <a class="enter" href="#basin" aria-label="往下读 / Read on"><svg viewBox="0 0 24 42"><path d="M12 1v38l-8-9m8 9 8-9"/></svg></a>
+   <span data-en="Hangzhou · China">浙江　杭州　临安</span>
+  </div>
+ </section>
+
+ <section id="basin" class="paper">
+  <div class="lead">
+   <div>
+    <div class="kicker"><i>01</i><span data-en="The reservoir">成湖</span></div>
+    <h2 data-en="A river widens">一条溪，铺成一座湖</h2>
+   </div>
+   <div>
+    <p data-en="The South Tiao Stream rises in the eastern Tianmu Mountains. Follow it down into Lin’an, west of central Hangzhou, and the water spreads out between the hills. From above, you can trace the ridgelines by the turns of the shore.">南苕溪从东天目山脉流下来。沿溪走到杭州西边的临安，水面在群山之间铺开。登高看，山脊伸到哪里，湖岸就跟着转一个弯。</p>
+    <p data-en="Here, work on a flood-control dam began in 1958. By 1964, it had created Qingshan Reservoir, the body of water locals call Qingshan Lake.">这片水面还有个名字，叫青山水库。1958 年，防洪工程动工。到 1964 年水库建成，山坳里有了今天的青山湖。</p>
+   </div>
+  </div>
+  <figure class="vista">
+   <button class="print" data-full="vista"><img alt="" loading="lazy"></button>
+   <figcaption><span data-en="Looking across the lake · 3 May 2020">俯瞰青山湖　·　2020 年 5 月 3 日</span><span>MasaneMiyaPA</span></figcaption>
+  </figure>
+ </section>
+
+ <section id="planting" class="paper">
+  <figure class="trees">
+   <button class="print" data-full="spring"><img alt="" loading="lazy"></button>
+   <figcaption><span data-en="Qingshan Lake National Forest Park · April 2025">青山湖国家森林公园　·　2025 年 4 月</span><span>Yumeto</span></figcaption>
+  </figure>
+  <div class="story">
+   <div class="kicker"><i>02</i><span data-en="The planting · 1977">种树　／　一九七七年</span></div>
+   <h2 data-en="Under water for 98 days">树苗在水下的九十八天</h2>
+   <p data-en="Look between the trunks. Even today you can see the rows. Here at Wugui Qiaotou, a wetland on the lake’s northwestern shore, the water rose over the ground several times a year.">从树干之间望进去，能看出一条条笔直的行列。青山湖西北角的这片沼泽地，叫乌龟桥头。早年每逢涨水，地就没了影，一年要淹上好几回。</p>
+   <p data-en="In the spring of 1977, Li Binghua and his colleagues at Lintian Forest Farm brought pond cypress saplings from Hangzhou Botanical Garden. They stretched string across the mud and planted the young trees two metres apart in both directions. Just fifteen days later, the first flood came.">1977 年春，临天林场的李炳华和工人们从杭州植物园买来池杉苗。他们拉起线，横竖每隔两米种下一株。才过了十五天，头一场大水就来了。</p>
+   <div class="ledger">
+    <div class="legend"><span data-en="Select a flood">点选一次涨水</span><span data-en="One mark per day">每条刻线代表一天</span></div>
+    <div class="floods" role="group" aria-label="三次水淹 / Three floods">
+     <button data-days="29"><span data-en="First flood">第一次</span><strong>29</strong><small data-en=" days"> 天</small></button>
+     <button data-days="45"><span data-en="Second flood">第二次</span><strong>45</strong><small data-en=" days"> 天</small></button>
+     <button data-days="24"><span data-en="Third flood">第三次</span><strong>24</strong><small data-en=" days"> 天</small></button>
+    </div>
+    <p class="total" aria-live="polite"></p>
+   </div>
+   <p data-en="Each time the water receded, the saplings recovered. The workers began raising seedlings of their own and planted bald cypress as well. As the lake rises, the spaces between the rows fill with water.">水退了，树苗又缓了过来。后来林场自己育苗，还种下了落羽杉。湖水一涨，漫进一行行树之间，就成了今天的水上森林。</p>
+   <a class="ink-link" href="https://zjnews.zjol.com.cn/zjnews/hznews/201907/t20190710_10556715.shtml" target="_blank" rel="noopener" data-en="Read the forester’s account in Chinese ↗">读老场长的回忆　↗</a>
+  </div>
+ </section>
+
+ <section id="colours">
+  <div class="paper">
+   <div class="kicker"><i>03</i><span data-en="The forest in colour">林色</span></div>
+   <h2 data-en="Green above and below">树上树下，两种绿</h2>
+   <div class="leaves">
+    <figure>
+     <button class="print" data-full="canopy"><img alt="" loading="lazy"></button>
+     <figcaption data-en="Looking up · vista pan">抬头　／　枝叶间　·　vista pan</figcaption>
+    </figure>
+    <div>
+     <p data-en="Look up. Sunlight catches the tips of the leaves, leaving the trunks in shadow. Lower your gaze and you’ll find a second layer of green. Tiny floating plants gather at the water’s edge until the lake looks solid enough to walk on.">抬头看，阳光穿过枝叶，树干还藏在暗处。低下头，水面也绿了。细小的浮萍在岸边聚成一片，一直贴到树根，看上去几乎能让人踩上去。</p>
+     <figure>
+      <button class="print" data-full="cypress"><img alt="" loading="lazy"></button>
+      <figcaption data-en="Looking down · vista pan">低头　／　水与岸　·　vista pan</figcaption>
+     </figure>
+    </div>
+   </div>
+   <div class="autumn">
+    <div>
+     <h3 data-en="When the needles turn">等到杉叶转红</h3>
+     <p data-en="By late autumn the pond cypresses and bald cypresses on the north shore begin to change colour. On a calm day the warm hues appear twice, in the branches and in their reflections.">秋末冬初，北湖区的池杉、落羽杉渐渐变色。碰上无风的日子，枝头的红褐色又在水里映了一遍。</p>
+     <a class="ink-link" href="https://hznews.hangzhou.com.cn/chengshi/content/2023-11/22/content_8646654.htm" target="_blank" rel="noopener" data-en="See a photograph in Hangzhou Daily ↗">看《杭州日报》秋景实拍　↗</a>
+    </div>
+    <figure>
+     <img src="/edition/images/autumn.webp" width="1536" height="1024" loading="lazy" alt="">
+     <figcaption data-en="Late autumn · AI-generated illustration">深秋林色　·　AI 生成示意图</figcaption>
+    </figure>
+   </div>
+  </div>
+ </section>
+ <section id="watch" class="paper">
+  <div class="bird-text">
+   <div class="kicker"><i>04</i><span data-en="Birdwatching">观鸟</span></div>
+   <h2 data-en="A ripple at the edge">浮叶边，一圈水纹</h2>
+   <p data-en="On 16 November 2024, naturalist Wang.QG recorded ducks at Qingshan Reservoir. In one frame, a bird glides close to floating leaves. In another, two birds cross a patch of open water. Look at how the ripples break up the reflections.">2024 年 11 月 16 日，观察者 Wang.QG 在青山水库记录下野鸭的身影。一幅里，野鸭贴着浮叶游。另一幅里，两只野鸭游到了开阔处。看它们身后，岸边草木的倒影被水纹一点点揉开。</p>
+   <div class="bird-picks" role="group" aria-label="观察照片 / Observation photos">
+    <button data-bird="waterbird" data-en="By the leaves">浮叶旁</button>
+    <button data-bird="pair" data-en="On open water">开阔处</button>
+   </div>
+  </div>
+  <figure>
+   <button class="print" data-full="waterbird"><img alt="" loading="lazy"></button>
+   <figcaption><span data-en="Field record · 16 Nov 2024">观察记录　·　2024 年 11 月 16 日</span><span>Wang.QG</span></figcaption>
+  </figure>
+ </section>
+
+ <section id="bank">
+  <div class="paper lead">
+   <div><div class="kicker"><i>05</i><span data-en="Back on shore">沿岸</span></div>
+    <h2 data-en="The shore comes full circle">沿着湖岸，走成一圈</h2></div>
+   <p data-en="In 2019, the last link in the lakeside greenway opened. The roughly 42-kilometre loop takes in Qingshan Lake Bridge, Chishan Bay and the flooded forest. Out on the open shore, you can see the hills again. Between the trees, the lake narrows to a shaft of light.">2019 年，青山湖绿道连成了环。约四十二公里的路，把青山湖大桥、池杉湾和水上森林串在了一起。走出树林，眼前又是连绵的山。回头看，树干之间的一小片亮光，也是这座湖。</p>
+  </div>
+  <figure>
+   <button class="print" data-full="morning"><img alt="" loading="lazy"></button>
+   <figcaption class="paper"><span data-en="Morning on Qingshan Lake · 8 January 2026">青山湖晨光　·　2026 年 1 月 8 日</span><span>CatOnMars</span></figcaption>
+  </figure>
+ </section>
+</main>
+<footer><div class="paper">
+ <a href="{{base}}/hangzhou/linan/#qingshan" data-en="← Lin’an">← 临安专题</a>
+ <a href="{{base}}/hangzhou/#linan" data-en="Hangzhou">杭州</a>
+ <a class="photo-invite" href="{{base}}/contribute/?from=qingshan" data-place="qingshan" data-en="Photo submissions">摄影投稿</a>
+ <button class="credits" data-en="Sources">图文出处</button>
+ <button class="language" data-en="中文">EN</button>
+ <a href="#top" data-en="Top ↑">卷首 ↑</a>
+</div></footer>
+{{languages}}
+<dialog id="lightbox" aria-label="摄影作品 / Photograph">
+ <button class="close" autofocus aria-label="关闭 / Close">×</button>
+ <img alt=""><div><strong></strong><a target="_blank" rel="noopener"></a><a target="_blank" rel="noopener"></a></div>
+</dialog>
+<dialog id="notes" aria-labelledby="notes-head">
+ <button class="close" autofocus aria-label="关闭 / Close">×</button>
+ <h2 id="notes-head" data-en="Sources & credits">图文出处</h2>
+ <p data-en="The three photographs by vista pan have no confirmed capture dates. The waterbird date comes from the observation record. The autumn scene is an AI illustration. Open a photograph to view the full frame and licence.">vista pan 的三张实拍未能核实拍摄日期。野鸭照片标注观察日期。深秋林色为 AI 生成示意图。点开实拍图可看原幅、作者及许可。</p>
+ <div class="references"></div>
+ <h3 data-en="Photography">实景摄影</h3>
+ <div class="photo-index"></div>
+</dialog>
+<script src="/edition/linan/media.js"></script>
+<script src="/edition/qingshan/media.js"></script>
+<script src="/edition/qingshan/lake.js"></script>
+<script src="/edition/contribute/photos.js"></script>
+</body>
+</html>

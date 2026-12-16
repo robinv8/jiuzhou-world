@@ -1,12 +1,4 @@
 ---
-import PageShell from '@/layouts/PageShell.astro'
-import VolumeHome from '@/views/VolumeHome'
-import { getPageSeo } from '@/lib/seo'
-
-const seo = getPageSeo('/hangzhou')
-const lang = 'zh' as const
+import { edition } from "@/lib/edition"
+return edition("hangzhou", "zh")
 ---
-
-<PageShell seo={seo} lang={lang}>
-    <VolumeHome lang={lang} volume="hangzhou" />
-</PageShell>

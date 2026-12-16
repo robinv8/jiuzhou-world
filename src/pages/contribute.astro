@@ -1,12 +1,5 @@
 ---
-import PageShell from '@/layouts/PageShell.astro'
-import ContributeHub from '@/views/ContributeHub'
-import { getPageSeo } from '@/lib/seo'
-
-const seo = getPageSeo('/contribute')
-const lang = 'zh' as const
+import ContributionNotice from '@/components/ContributionNotice.astro'
+const lang = 'zh'
 ---
-
-<PageShell seo={seo} lang={lang}>
-    <ContributeHub lang={lang} />
-</PageShell>
+<ContributionNotice lang={lang} />

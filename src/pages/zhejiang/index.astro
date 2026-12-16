@@ -1,12 +1,4 @@
 ---
-import PageShell from '@/layouts/PageShell.astro'
-import ProvinceHome from '@/views/ProvinceHome'
-import { getPageSeo } from '@/lib/seo'
-
-const seo = getPageSeo('/zhejiang')
-const lang = 'zh' as const
+import { edition } from "@/lib/edition"
+return edition("zhejiang", "zh")
 ---
-
-<PageShell seo={seo} lang={lang}>
-    <ProvinceHome lang={lang} province="zhejiang" />
-</PageShell>

@@ -1,0 +1,87 @@
+/* The page is a single paper surface. Each photographic plate has its own
+   variable margin, shared with its neighbour while both are visible. */
+:root{--paper:#f7f5ec}
+#cover,#xingping,#closing{
+  --edge-size:var(--inset, 0px);
+  clip-path:inset(0 var(--edge-size));
+  height:100svh;min-height:400px;
+  position:relative;isolation:isolate;overflow:hidden;color:#fffdf4
+}
+#cover .coverFoot,#cover .mast{
+  left:calc(var(--side) + var(--edge-size) * .68);
+  right:calc(var(--side) + var(--edge-size) * .68)
+}
+#guilin,#verse{display:grid;justify-items:center;align-content:center;text-align:center;color:var(--ink)}
+#guilin{width:100%;grid-template-columns:1fr;padding:clamp(35px,6svh,80px) 6vw clamp(21px,3.3svh,44px);scroll-margin-top:26svh;min-height:40svh}
+.overline,.plateNo{font-size:clamp(13px,1vw,17px);line-height:1.5;letter-spacing:.23em}
+.overline{color:var(--red)}
+.preface h2{font:500 clamp(36px,4.15vw,76px)/1.3 var(--serif);letter-spacing:.13em;text-indent:.13em;margin:.4em 0}
+.preface p{max-width:29em;margin:0 auto;text-align:center;font-size:clamp(16px,1.25vw,22px);letter-spacing:.045em;line-height:2;text-wrap:pretty}
+.into{display:inline-grid;place-items:center;margin:1em 0 0;width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:1.1}
+.into:hover{stroke:var(--red)}
+#xingping .riverPhoto,#closing .riverPhoto{position:absolute;inset:0;z-index:-2;display:block;object-fit:cover;width:100%;height:100%}
+#xingping .riverPhoto{object-position:55% 60%}
+#closing .riverPhoto{object-position:50% 52%}
+#closing:after{background:none}
+.bankText{position:absolute;left:max(9vw,50% - 620px);top:41%;transform:translateY(-50%);width:min(38vw,530px);text-shadow:0 1px 5px #041615bf}
+#xingping:before,.sign:before{position:absolute;content:"";z-index:-1;pointer-events:none}
+#xingping:before{inset:0;background:linear-gradient(95deg,#061d1f80 0%,#0e211f5c 25%,transparent 57%)}
+.bankText h2{font:500 clamp(36px,3.55vw,70px)/1.22 var(--serif);margin:.4em 0 .48em;letter-spacing:.12em}
+.bankText p{font-size:clamp(16px,1.28vw,22px);line-height:2.07;letter-spacing:.05em;margin:0 0 1.3em;text-wrap:pretty}
+#xingping button{width:auto;cursor:pointer;display:inline-block;text-shadow:inherit}
+#xingping .detail{font-size:clamp(14px,1.04vw,18px);letter-spacing:.04em;padding:7px 0;border-bottom:1px solid #fff9}
+#xingping .detail:hover{border-color:#fff}
+#xingping .detail span{position:static;font:inherit;background:none;width:auto}
+.sign{position:absolute;bottom:7.2%;display:flex;gap:7px;flex-direction:column;align-items:flex-start;text-shadow:0 1px 5px #041928,0 0 4px #162319;left:max(9vw,50% - 620px)}
+.sign:before{inset:-52px -112px;background:radial-gradient(ellipse,#09232777,transparent 72%)}
+.sign .by{font-size:14px}
+.sign button{font-size:15px;letter-spacing:.12em;line-height:1.9}
+.sign button:hover{text-decoration:underline;text-underline-offset:.36em}
+#verse{height:clamp(128px,23svh,260px);gap:clamp(12px,2vh,26px)}
+#verse p{margin:0;letter-spacing:.17em;text-indent:.17em;font-size:clamp(24px,min(3vw,5.6svh),54px);font-weight:500}
+#closing .sign{left:auto;right:max(9vw,50% - 620px);align-items:flex-end}
+#closing h2{font:500 clamp(25px,2.9vw,46px) var(--serif);margin:0 0 5px;letter-spacing:.16em}
+#karst{background:var(--paper);color:var(--ink);width:min(90%,560px);padding:clamp(30px,4vw,62px)}
+#karst::backdrop{background:#09211f99}
+#karst>span{font-size:14px;color:var(--red);letter-spacing:.15em}
+#karst h2{font:500 clamp(25px,2.4vw,40px) var(--serif);margin:.7em 0}
+#karst p{font-size:17px;line-height:2;margin:0 0 1.5em}
+#china{background:var(--paper);padding:clamp(60px,7vw,115px) 0 clamp(25px,3.8vw,66px)}
+#atlas #atlasMap text{stroke:var(--paper)}
+#atlas .at-photo img:is([alt="漓江"],[alt="Li River"]){object-fit:contain;background:var(--ink)}
+html:lang(en) :is(.preface h2,.bankText h2,#closing h2,#verse p){font-family:var(--latin);text-indent:0;letter-spacing:-.025em}
+html:lang(en) :is(.preface p,.bankText p){font-family:var(--latin);letter-spacing:0;line-height:1.62}
+@media(max-aspect-ratio:1/1){
+ #xingping .riverPhoto{object-position:66% 60%}
+ #closing .riverPhoto{object-position:42% 50%}
+ .bankText{top:42%;width:min(82vw,420px);left:10vw}
+ #xingping:before{background:linear-gradient(112deg,#00181696,#0a1b1c67 44%,transparent 74%)}
+ .bankText p{font-size:clamp(15px,3.8vw,19px);letter-spacing:.01em}
+ .sign .by{font-size:12px}
+ .sign{bottom:6%}
+ .bankText h2{font-size:clamp(31px,7.5vw,40px)}
+}
+@media(max-width:680px){
+ #guilin{padding:44px 8vw 32px;scroll-margin-top:25svh}
+ .preface h2{font-size:clamp(30px,8vw,46px);letter-spacing:.08em}
+ .preface p{font-size:16px;line-height:1.92;max-width:20em}
+ #verse p{font-size:clamp(20px,5.1vw,36px);letter-spacing:.1em}
+ .overline{font-size:12px}
+ .into{margin-top:9px}
+ .sign button{font-size:14px}
+ #china{padding-bottom:14px}
+}
+@media(max-width:370px){
+ .mast nav{gap:3vw}
+ .bankText p{font-size:14px}
+ .sign .by{font-size:11px}
+ .coverFoot .by{font-size:10px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #cover,#xingping,#closing{min-height:320px}
+ .bankText{width:48vw;top:43%}
+ .bankText h2{font-size:30px;margin:.28em 0}
+ .bankText p{line-height:1.6;font-size:14px;margin-bottom:.4em}
+ #xingping .sign{right:9vw;left:auto;align-items:flex-end}
+}
+@media(prefers-reduced-motion:reduce){#xingping,#closing{--edge-size:5.5vw}}

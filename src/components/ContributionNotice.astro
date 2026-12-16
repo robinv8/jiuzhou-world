@@ -1,0 +1,74 @@
+---
+interface Props {
+    lang: 'zh' | 'zh-hant' | 'en' | 'ja' | 'ko'
+}
+
+const { lang } = Astro.props
+const labels = {
+    zh: ['zh-CN', '摄影投稿', '摄影投稿暂未开放。感谢你愿意分享镜头里的中国。', '读临安专题', '天目山 · 群山远眺', '联系编辑部'],
+    'zh-hant': ['zh-Hant', '攝影投稿', '攝影投稿暫未開放。感謝你願意分享鏡頭裡的中國。', '回到首頁', '天目山 · 群山遠眺', '聯絡編輯部'],
+    en: ['en', 'Photo submissions', 'We’re not accepting photos yet. Thank you for offering to share your view of China.', 'Explore Lin’an', 'A view across the Tianmu Mountains', 'Contact the editors'],
+    ja: ['ja', '写真の投稿', '写真の投稿はまだ受け付けていません。中国の風景を写真で伝える取り組みに関心をお寄せいただき、ありがとうございます。', 'ホームに戻る', '天目山から望む山並み', '編集部へのお問い合わせ'],
+    ko: ['ko', '사진 투고', '아직 사진 투고를 받지 않습니다. 중국의 풍경을 사진으로 나누는 일에 관심을 가져 주셔서 감사합니다.', '홈으로 돌아가기', '톈무산에서 바라본 산줄기', '편집부 문의'],
+}
+const [locale, title, note, read, caption, contact] = labels[lang]
+const home = lang === 'zh' ? '/' : '/' + lang + '/'
+const feature = lang === 'zh' || lang === 'en' ? home + 'hangzhou/linan/' : home
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title} · 九州志</title>
+    <meta name="description" content={note} />
+    <link rel="canonical" href={'https://jiuzhou.world' + home + 'contribute/'} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+</head>
+<body>
+    <header>
+        <a class="brand" href={home}><strong lang="zh-CN">九州志</strong><span>JIUZHOU</span></a>
+    </header>
+    <main>
+        <section>
+            <h1>{title}</h1>
+            <p>{note}</p>
+            <a class="read" href={feature}>{read} <span aria-hidden="true">→</span></a>
+        </section>
+        <figure>
+            <img src="/edition/images/tianmu-2009.webp" alt={caption} width="3008" height="2000" fetchpriority="high" />
+            <figcaption>
+                <span>{caption}　2009.07.11</span>
+                <span><a href="https://commons.wikimedia.org/wiki/File:20090711_1111_Mount_Tianmu_Park_1015.jpg">© Jakub Hałun ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+            </figcaption>
+        </figure>
+    </main>
+    <footer><span>{contact}</span> <a href="mailto:hello@jiuzhou.world">hello@jiuzhou.world</a></footer>
+</body>
+</html>
+<style>
+    html{color:#15342e;background:#f8f5ec;font-family:Georgia,"Songti SC","Songti TC","Yu Mincho","Batang",serif}
+    body{margin:0 auto;width:min(88%,1480px);display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+    header,footer{padding:clamp(20px,3vw,36px) 0}
+    header{border-bottom:1px solid #29453845}
+    .brand,.read,footer,figcaption{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+    .brand,.read{width:fit-content}
+    .brand{font-size:12px;letter-spacing:.15em}
+    strong{font-size:clamp(25px,2.3vw,36px);line-height:1.15}
+    .brand span{border-left:1px solid #29453845;padding-left:1rem}
+    main{flex:1;display:grid;align-items:center;grid-template-columns:35% 59%;justify-content:space-between;padding:clamp(44px,5vw,80px) 0}
+    h1{font-size:clamp(38px,4.6vw,78px);line-height:1.2;margin:0 0 .48em;font-weight:500;text-wrap:balance}
+    h1:lang(en){font-size:clamp(34px,4.1vw,72px)}
+    p{color:#435b52;line-height:1.85;font-size:clamp(17px,1.35vw,22px);margin:0 0 1.55em;max-width:19em}
+    a{color:inherit;text-decoration:none}
+    a:hover{text-decoration:underline;text-underline-offset:.32em}
+    a:focus-visible{outline:2px solid #a23824;outline-offset:4px}
+    .read{font-size:18px;border-bottom:1px solid #a23824;color:#972e1e;line-height:2.4}
+    .read:hover{text-decoration:none}
+    figure{margin:0;min-width:0}
+    img{display:block;width:100%;height:auto}
+    figcaption,footer{font-size:14px;line-height:1.6;color:#52625a;gap:.25em 1em}
+    figcaption{justify-content:space-between;margin-top:12px}
+    footer{border-top:1px solid #29453845}
+    @media(max-width:820px){main{grid-template-columns:1fr;gap:38px}p{max-width:32em}}
+</style>

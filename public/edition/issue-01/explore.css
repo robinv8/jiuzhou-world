@@ -1,0 +1,59 @@
+#explore { padding: var(--space) 0; color: var(--ink); background: var(--paper) }
+#explore h2, #exReader h2 { font: 500 clamp(36px,3.6vw,60px)/1.3 var(--serif); margin: 17px 0 clamp(30px,3.3vw,56px); letter-spacing: .07em }
+#explore .ex-places { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(18px,2.1vw,36px); align-items: start }
+#explore button { display: block; text-align: left; width: 100% }
+#explore .ex-frame { display: block; overflow: hidden; background: #e7e7df; aspect-ratio: .84 }
+#explore img { width: 100%; height: 100%; object-fit: cover; display: block }
+#explore button:nth-child(4) img { object-position: 21% center }
+#explore .ex-region { display: block; margin-top: 20px; font-size: clamp(21px,1.82vw,30px); letter-spacing: .04em; line-height: 1.4 }
+#explore .ex-subject { display: block; margin-top: 6px; font-size: clamp(15px,1.1vw,18px); color: #51615c }
+#explore button:is(:hover,:focus-visible) .ex-region { color: var(--red) }
+#explore:lang(en) :is(.ex-region,h2), #exReader:lang(en) h2 { letter-spacing: -.025em }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    #explore img { transition: transform .55s ease }
+    #explore button:hover img { transform: scale(1.03) }
+}
+#hzShelf, #exReader {
+    width: min(94%,1320px);
+    max-width: none;
+    max-height: 93vh;
+    max-height: 93dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    margin: auto;
+    color: var(--ink);
+    background: var(--paper);
+}
+#hzShelf::backdrop, #exReader::backdrop { background: #0b1c19c9 }
+#hzShelf .leaveShelf, #exReader .ex-close {
+    position: sticky; top: max(10px,env(safe-area-inset-top)); z-index: 1; display: block;
+    width: 46px; height: 46px; margin: 10px 12px 0 auto; background: var(--paper);
+    font: 30px/1 var(--latin); color: var(--ink);
+}
+#hzShelf .leaveShelf:hover, #exReader .ex-close:hover { color: var(--red) }
+#hzShelf #hangzhou .hz-content { padding-top: 0; padding-bottom: 5%; border-top: none }
+#exReader article { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 6%; align-items: center; padding: 1.5% 5% 6% }
+#exReader figure { margin: 0 }
+#exReader img { display: block; width: 100%; height: auto; max-height: 65vh; object-fit: contain }
+#exReader figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 12px; font: 13px/1.65 var(--serif); color: #51615c }
+#exReader figcaption span { margin-right: auto }
+#exReader figcaption a { text-decoration: underline; text-decoration-color: #51615c66; text-underline-offset: 4px }
+#exReader small { color: var(--red); font-size: 15px; letter-spacing: .08em }
+#exReader h2 { font-size: clamp(27px,2.2vw,38px); margin: 15px 0 20px; text-wrap: balance }
+#exReader p { font-size: clamp(16px,1.23vw,20px); line-height: 1.95; margin: 0 }
+#exReader:lang(en) p { line-height: 1.65 }
+@media(max-width:900px) {
+    #explore .ex-places { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 34px 4.5% }
+    #explore .ex-region { margin-top: 13px; font-size: clamp(18px,4.9vw,24px) }
+    #explore .ex-subject { font-size: clamp(14px,3.45vw,17px); margin-top: 4px; text-wrap: pretty }
+    #exReader article { display: block; padding: 0 6.5% 48px }
+    #exReader .ex-text { margin-top: 32px }
+    #exReader h2 { margin: 10px 0 15px }
+}
+@media(max-width:640px) {
+    #hzShelf, #exReader { width: 100%; max-height: 100dvh }
+    #hzShelf { height: 100dvh }
+    #hzShelf #hangzhou .hz-content { padding-bottom: 48px }
+}
+
+#hzShelf #hangzhou .hz-kicker i { display: none }

@@ -1,0 +1,115 @@
+#cover{background:#162610}
+.real{object-position:51% 52%}
+#cover:after{background:linear-gradient(180deg,#07170670,transparent 22%,transparent 72%,#0615039e),linear-gradient(90deg,#05140868,transparent 52%)}
+.lake-title{position:absolute;top:49%;left:12%;display:grid;grid-template-columns:auto auto;transform:translateY(-50%);gap:1.4em 1.15em;text-shadow:0 2px 18px #08190355}
+.lake-title h1{writing-mode:vertical-rl;display:block;font:500 clamp(84px,min(9.6vw,14svh),180px)/1 var(--serif);letter-spacing:.1em;margin:0 0 -.1em}
+.lake-title div{writing-mode:vertical-rl;align-self:center;display:flex;align-items:center;gap:1.25em;font:500 clamp(16px,1.33vw,25px)/1 var(--serif);letter-spacing:.27em}
+.lake-title b{writing-mode:horizontal-tb;font-weight:500;letter-spacing:0;color:#fff5dc;background:#9e3426;border:1px solid #f7d4b6;box-shadow:0 0 0 2px #9e3426;transform:rotate(-4deg);padding:.21em;border-radius:2px}
+.lake-title em{grid-column:1/-1;font:italic clamp(24px,2.24vw,42px)/1.2 var(--roman);letter-spacing:.02em}
+#cover .hero-foot{flex-direction:row;align-items:center}
+#cover .hero-foot>span{font-size:.9em}
+#cover .hero-foot .enter{display:grid;min-width:44px;place-content:center;left:50%;right:auto;bottom:auto}
+#basin,#planting,#watch,#colours{padding-block:var(--space)}
+.lead{display:grid;grid-template-columns:47% 46%;justify-content:space-between;margin-bottom:calc(var(--space)*.58)}
+.lead>p,.lead>div+div{margin-top:2.55em}
+h2{font-size:clamp(34px,3.25vw,60px);letter-spacing:.045em;text-wrap:balance;line-height:1.36}
+p+p{margin-top:1em}
+figcaption{justify-content:space-between;gap:.4em 1em;flex-wrap:wrap}
+.vista .print{aspect-ratio:2.95}
+.vista img{object-position:50% 53%}
+#planting{display:grid;grid-template-columns:43% 49%;justify-content:space-between;border-top:1px solid var(--rule);align-items:center}
+.trees .print{aspect-ratio:.76}
+.trees img{object-position:40% 56%}
+.story h2{font-size:clamp(30px,2.98vw,55px)}
+.ledger{margin-block:2.15em 1.6em;padding:1.1em 0;border-block:1px solid var(--rule);font-size:clamp(14px,1.03vw,18px)}
+.legend{display:flex;flex-wrap:wrap;gap:.2em .6em;justify-content:space-between;font-size:.92em;color:var(--dim);letter-spacing:.1em}
+.floods{display:grid;grid-template-columns:29fr 45fr 24fr;gap:3.5%;margin:1em 0 .85em}
+.floods button{display:block;text-align:left;color:var(--dim);font-size:.96em;line-height:1.45}
+.floods strong{font:italic 1.8em/1 var(--roman);margin-left:.26em}
+.floods small{font-size:.9em}
+.floods i{display:flex;align-items:end;width:100%;height:41px;margin-top:7px;justify-content:space-between}
+.floods b{display:block;background:currentColor;opacity:.22;width:1px;height:79%}
+.floods b:nth-child(5n+1){height:99%}
+.floods .counted b{opacity:.78}
+.floods button:is(:hover,[aria-pressed=true]){color:var(--red)}
+.floods button[aria-pressed=true] b{opacity:1}
+.total{color:var(--red)}
+#colours{background:#152d24;color:var(--paper)}
+#colours :is(figcaption,.kicker,.kicker i,.ink-link){color:#e4cba2}
+#colours h2{margin-bottom:1em}
+.leaves,.autumn,#watch{display:grid;justify-content:space-between;align-items:center}
+.leaves{grid-template-columns:53% 41%;align-items:start}
+.leaves>figure .print{aspect-ratio:1.04}
+.leaves>div{align-self:end}
+.leaves>div figure{margin-top:2em}
+.leaves>div .print{aspect-ratio:1.62}
+.autumn{grid-template-columns:35% 55%;border-top:1px solid #eee4c23b;padding-top:calc(.73 * var(--space));margin-top:calc(.8 * var(--space))}
+.autumn img{display:block;width:100%;height:auto}
+.autumn h3{margin-bottom:.8em}
+.autumn figcaption{justify-content:end}
+#watch{grid-template-columns:37% 53%}
+#watch .print{aspect-ratio:2048/1364}
+#watch .print img{object-fit:contain}
+#watch .print:after{top:10px;bottom:auto}
+.bird-picks{display:flex;gap:2.4em;margin-top:1.6em;border-bottom:1px solid var(--rule)}
+.bird-picks button{min-height:44px;padding:0 0 .35em}
+.bird-picks [aria-pressed=true]{color:var(--red);box-shadow:0 1px currentColor}
+#bank .lead{border-top:1px solid var(--rule);padding-top:calc(.8 * var(--space))}
+#bank figure{position:relative;background:#2c4039}
+#bank .print{height:clamp(460px,47vw,890px)}
+#bank img{object-position:50% 60%}
+#bank figcaption{position:absolute;color:var(--paper);left:0;right:0;bottom:2.5em;text-shadow:0 1px 5px #081005;pointer-events:none}
+.references a{display:block;margin:.4em 0}
+@media (max-width:1100px) {
+ #planting{grid-template-columns:40% 54%}
+ .trees .print{aspect-ratio:.62}
+ .floods button span{display:block;margin-bottom:6px}
+ .floods strong{margin-left:0}
+ .vista .print{aspect-ratio:2.25}
+ .leaves>figure .print{aspect-ratio:.85}
+}
+@media (max-width:800px) {
+ :root{--space:64px}
+ .real{object-position:51% 50%}
+ #cover:after{background:linear-gradient(180deg,#07170660,transparent 26%,transparent 70%,#06150384),linear-gradient(90deg,#0514088c,transparent 84%)}
+ .lake-title{left:10%;gap:1.1em .65em}
+ .lake-title h1{font-size:clamp(77px,min(20vw,14svh),108px)}
+ .lake-title div{font-size:16px}
+ .lead,.leaves,.autumn,#watch{display:block}
+ .lead>p,.lead>div+div{margin-top:0}
+ #planting{display:flex;flex-direction:column;gap:2em}
+ .trees,.trees .print{width:100%}
+ .trees .print{aspect-ratio:1.45}
+ h2,.story h2{font-size:clamp(29px,7.6vw,39px)}
+ .leaves>figure .print,.leaves>div .print{aspect-ratio:1.5}
+ .leaves>div p{margin-top:1.65em}
+ .autumn figure,#watch figure{margin-top:1.5em}
+ .autumn figcaption{justify-content:flex-start}
+ .bird-picks{margin-top:1.2em}
+ .floods{gap:4%}
+ .floods b{width:1px}
+ #bank .print{height:52svh;min-height:320px}
+}
+@media(max-width:540px){
+ :root{--space:52px}
+ #cover .hero-foot>span{font-size:12px}
+ #cover .hero-foot{letter-spacing:0;font-size:13px;left:6%;right:6%}
+ .hero-caption{letter-spacing:0}
+ .lake-title em{font-size:22px}
+ .vista .print{aspect-ratio:1.36}
+ .trees .print{aspect-ratio:1.06}
+ .leaves>figure .print{aspect-ratio:1.08}
+ .total{min-height:2em}
+ .total:lang(en){min-height:3.3em}
+ .legend{letter-spacing:.03em}
+ .floods button:lang(en){font-size:12px}
+ footer .paper{gap:4px 13px}
+ footer .paper>*{min-height:44px;display:flex;align-items:center}
+ footer a:first-child{margin-right:0}
+ .bird-picks{gap:1.5em}
+}
+@media(max-width:365px){
+ .hero-foot>span{display:none}
+ #cover .hero-foot .enter{left:auto;right:0;transform:none}
+ .floods button span:lang(en){min-height:3em}
+}

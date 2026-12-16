@@ -1,0 +1,109 @@
+/* The photograph and leaf share one frame. The foliage in the foreground
+   occludes the cut end of the stem. Illustration coordinates stay square. */
+#explore.teagarden[data-entry="1"] .spread {
+  display:block;
+  position:relative;
+  isolation:isolate;
+  --photo-w:54cqw;
+  --photo-h:40.5cqw;
+  --top:3.6cqw;
+  --stem-size:43cqw;
+  --stem-x:32.5cqw;
+  --stem-y:.65cqw;
+  padding-block:var(--top) 2.6cqw;
+}
+.teagarden[data-entry="1"] .view { position:relative; width:var(--photo-w) }
+#explore.teagarden[data-entry="1"] .view-photo {
+  width:100%; aspect-ratio:auto; height:var(--photo-h);
+  clip-path:ellipse(118% 88% at -18% 50%);
+}
+#explore.teagarden[data-entry="1"] .view-photo img {
+  object-position:0% 50%; transition:none; transform:none;
+  filter:saturate(.82) contrast(.94);
+}
+.teagarden[data-entry="1"] .view-photo svg { left:18px; right:auto }
+.teagarden[data-entry="1"] .view figcaption { justify-content:start; gap:1.6em }
+.teagarden[data-entry="1"] .view:after {
+  content:""; position:absolute; inset:0 0 auto; height:var(--photo-h); width:100%;
+  background:var(--foreground) 0% 50% / cover no-repeat;
+  filter:saturate(.82) contrast(.94);
+  z-index:3; pointer-events:none;
+  clip-path:polygon(54% 64%,60% 66%,62% 69%,64% 68%,65% 71%,65% 73%,64% 75%,66% 77%,64% 81%,66% 83%,67% 82%,68% 84%,71% 88%,70% 90%,73% 89%,73% 92%,75% 91%,75% 94%,77% 95%,76% 97%,76% 100%,50% 100%);
+}
+#explore.teagarden[data-entry="1"] .study {
+  position:absolute; inset:calc(var(--top) + var(--stem-y)) auto auto var(--stem-x);
+  width:var(--stem-size); pointer-events:none; z-index:1;
+}
+.teagarden[data-entry="1"] .drawing:before,.teagarden[data-entry="1"] .drawing:after { display:none }
+.teagarden[data-entry="1"] .object-art { position:absolute; inset:0; clip-path:polygon(0 0, 100% 0, 100% 86%, 42% 86%, 35% 83%, 28% 82%, 23% 83%, 20% 88%, 0 87%) }
+#explore.teagarden[data-entry="1"] .object-art img {
+  display:block; width:100%; height:100%; position:absolute; inset:0;
+  filter:saturate(.76) drop-shadow(1px 2px 2px #3e3b131a); transform:none;
+}
+#explore.teagarden[data-entry="1"] .callouts button { pointer-events:auto }
+.teagarden[data-entry="1"] .study figcaption {
+  position:absolute; left:41%; top:83.5%; width:64%; margin:0; justify-content:center;
+  padding:0; gap:.8em; font-size:clamp(13px,1.14cqw,18px); line-height:1.65; letter-spacing:.025em;
+}
+#explore.teagarden[data-entry="1"] .object-text {
+  position:absolute; right:0; top:var(--top); z-index:2; width:21cqw;
+  min-height:var(--photo-h); display:flex; flex-direction:column;
+  align-items:flex-start; justify-content:center; padding:0;
+}
+#explore.teagarden[data-entry="1"] .verse-title:lang(zh-CN) {
+  align-self:center; padding:0; gap:1.5cqw;
+}
+.teagarden[data-entry="1"] #place-title { font-size:3.12cqw }
+#explore.teagarden[data-entry="1"] .standfirst { font-size:clamp(15px,1.4cqw,22px); line-height:1.9; min-height:0; margin:2cqw 0 .8cqw }
+#explore.teagarden[data-entry="1"] .object-text:lang(en) h3 { font-size:3.1cqw }
+#explore.teagarden[data-entry="1"] .standfirst:lang(en) { line-height:1.6 }
+.teagarden[data-entry="1"] .view:before {
+  content:""; position:absolute; top:0; left:0; width:100%; height:var(--photo-h);
+  pointer-events:none; z-index:0;
+  background: #aa895a78;
+  clip-path:ellipse(118% 88% at -18% 50%);
+  transform:translateX(.73cqw);
+  mask:radial-gradient(ellipse 118% 88% at -18% 50%, transparent calc(100% - 1px), black calc(100% - 1px));
+}
+
+@media(min-width:731px) and (max-width:999px) {
+  #explore.teagarden[data-entry="1"] .spread { --photo-h:44cqw; --stem-y:2.3cqw; --top:5cqw; padding-bottom:3cqw }
+  #explore.teagarden[data-entry="1"] .object-text { width:23cqw; min-height:43cqw }
+  #explore.teagarden[data-entry="1"] .object-text .verse-title { align-self:start; padding:0 }
+  #explore.teagarden[data-entry="1"] #place-title { font-size:3.7cqw; line-height:1.28; text-wrap:balance }
+  #explore.teagarden[data-entry="1"] .standfirst { line-height:1.7; margin:1.3em 0 .6em }
+  #explore.teagarden[data-entry="1"] .object-read { gap:8px; letter-spacing:0; font-size:14px }
+  #explore.teagarden[data-entry="1"] .object-read svg { width:30px }
+  #explore.teagarden[data-entry="1"] .view figcaption { flex-wrap:wrap; gap:2px 14px; max-width:80% }
+  #explore.teagarden[data-entry="1"] .study figcaption { width:76%; left:33%; gap:.5em; letter-spacing:.03em; font-size:13px; top:84% }
+}
+@media(max-width:730px) {
+  #explore.teagarden[data-entry="1"] .spread {
+    --photo-w:62cqw; --photo-h:62cqw; --stem-size:68cqw; --stem-x:32cqw; --stem-y:1cqw; --top:8cqw;
+    padding-bottom:4cqw;
+  }
+  #explore.teagarden[data-entry="1"] .view { width:var(--photo-w); margin:0 }
+  #explore.teagarden[data-entry="1"] .study { margin:0!important }
+  #explore.teagarden[data-entry="1"] .view-photo { aspect-ratio:1; width:100% }
+  #explore.teagarden[data-entry="1"] .view-photo svg { left:9px; bottom:9px; width:14px }
+  .teagarden[data-entry="1"] .view figcaption { width:80%; line-height:1.55; font-size:12px; margin-top:3.2cqw }
+  #explore.teagarden[data-entry="1"] .study figcaption {
+    width:78%; top:95.3%; left:22%; padding:0; font-size:12px; letter-spacing:0; gap:0;
+    min-height:0; text-align:right; flex-direction:column; align-items:end;
+  }
+  #explore.teagarden[data-entry="1"] .study figcaption i { display:none }
+  #explore.teagarden[data-entry="1"] .study figcaption span { line-height:1.7 }
+  #explore.teagarden[data-entry="1"] .object-text {
+    position:relative; top:0; margin-top:9cqw; padding:6cqw 0 0; width:100%;
+    min-height:0; border-top:1px solid var(--rule); display:block;
+  }
+  #explore.teagarden[data-entry="1"] .verse-title { display:flex; min-height:0; padding:0; flex-direction:column-reverse; align-items:start; gap:3cqw }
+  #explore.teagarden[data-entry="1"] .object-text .verse-title :is(h3,.region-note) { writing-mode:horizontal-tb; text-orientation:mixed }
+  .teagarden[data-entry="1"] .region-note:after { display:none }
+  #explore.teagarden[data-entry="1"] .verse-title #place-title { font-size:clamp(26px,7.8cqw,35px); line-height:1.18 }
+  #explore.teagarden[data-entry="1"] .standfirst { margin:4cqw 0 2cqw; font-size:16px; line-height:1.9 }
+  #explore.teagarden[data-entry="1"] .callouts button { font-size:clamp(12px,4cqw,17px); letter-spacing:0 }
+  #explore.teagarden[data-entry="1"] .callouts button:lang(en) { font-size:clamp(12px,3.4cqw,16px) }
+  .teagarden[data-entry="1"] .rulers path { stroke-width:1.6 }
+  .teagarden[data-entry="1"] .rulers circle { r:6 }
+}

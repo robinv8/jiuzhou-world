@@ -1,0 +1,6 @@
+.go-province {display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.5em 1.25em;color:var(--paper);background:#184137;font-size:clamp(16px,1.18vw,21px);letter-spacing:.06em}
+.go-province:lang(en){letter-spacing:0}
+.go-province:hover{background:#24564a;text-decoration:none}
+.folio .go-province{justify-self:start;margin-top:1.4em}
+#atlasShelf .go-province{color:var(--red);background:none;padding:0}
+@media(max-width:760px){.folio .go-province{justify-self:stretch;margin-top:1em}}

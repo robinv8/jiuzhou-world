@@ -1,12 +1,4 @@
 ---
-import PageShell from '@/layouts/PageShell.astro'
-import Home from '@/views/Home'
-import { getPageSeo } from '@/lib/seo'
-
-const seo = getPageSeo('/')
-const lang = 'zh' as const
+import { edition } from "@/lib/edition"
+return edition("issue-01", "zh")
 ---
-
-<PageShell seo={seo} lang={lang}>
-    <Home lang={lang} />
-</PageShell>
