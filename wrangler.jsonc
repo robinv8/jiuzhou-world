@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jiuzhou-world",
+  "compatibility_date": "2026-12-01",
+  "pages_build_output_dir": "dist",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jiuzhou-editorial",
+      "database_id": "385d0a80-8703-4654-b311-e32ff419d116"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "jiuzhou-submissions"
+    }
+  ]
+}

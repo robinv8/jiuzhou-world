@@ -27,9 +27,9 @@ export default defineConfig({
         react(),
         sitemap({
             filter: (page) => {
-                if (page.includes('/404')) return false
+                if (page.includes('/404') || page.includes('/editorial')) return false
                 if (/\/(zh-hant|ja|ko)(\/|$)/.test(page)) return false
-                if (/\/hangzhou\/(linan\/)?(mountains|scenic|history|culture)\/$/.test(page)) return false
+                if (/\/hangzhou\/(linan\/)?(mountains|scenic|history|culture|contribute)\/$/.test(page)) return false
                 return ![
                     '/hangzhou/fuyang',
                     '/hangzhou/tonglu',

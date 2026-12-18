@@ -21,14 +21,20 @@ const path = withLocale(seo.path, lang)
 const basePath = stripLocale(seo.path)
 const isHangzhouChapter = /^\/hangzhou\/(mountains|scenic|history|culture)$/.test(basePath)
 const isLinanChapter = /^\/hangzhou\/linan\/(mountains|scenic|history|culture)$/.test(basePath)
+const isHangzhouContribute = basePath === '/hangzhou/contribute'
+const isLinanContribute = basePath === '/hangzhou/linan/contribute'
 const targetLang: Lang = lang === 'en' || lang === 'ja' || lang === 'ko' ? 'en' : 'zh'
 const redirectTarget = isHangzhouChapter
     ? `${withLocale('/hangzhou', targetLang)}#reading`
     : isLinanChapter
       ? `${withLocale('/hangzhou/linan', targetLang)}#reading`
-      : RETIRED_LOCALES.has(lang)
-        ? withLocale(basePath, targetLang)
-        : null
+      : isHangzhouContribute
+        ? `${withLocale('/contribute', targetLang)}?from=hangzhou`
+        : isLinanContribute
+          ? `${withLocale('/contribute', targetLang)}?from=linan`
+          : RETIRED_LOCALES.has(lang)
+            ? withLocale(basePath, targetLang)
+            : null
 const copy = headerCopy(lang, path)
 const hideFooter = BOOK_PATHS.has(basePath)
 ---

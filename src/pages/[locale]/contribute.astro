@@ -1,8 +1,18 @@
 ---
-import ContributionNotice from '@/components/ContributionNotice.astro'
+import ContributePage from '@/components/ContributePage.astro'
+import RedirectPage from '@/components/RedirectPage.astro'
 import { localeStaticPaths } from '@/lib/i18n-path'
 import type { Lang } from '@/i18n/config'
-export function getStaticPaths() { return localeStaticPaths() }
+
+export function getStaticPaths() {
+    return localeStaticPaths()
+}
+
 const lang = Astro.params.locale as Lang
 ---
-<ContributionNotice lang={lang} />
+
+{lang === 'en' ? (
+    <ContributePage lang="en" />
+) : (
+    <RedirectPage to={lang === 'zh-hant' ? '/contribute/' : '/en/contribute/'} />
+)}
