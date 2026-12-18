@@ -4,10 +4,11 @@
 
     const fileInput = $('#photo-input')
     const dropZone = $('#drop-zone')
-    const stepInvite = $('#step-invite')
+    const headEl = $('#ct-head')
     const stepCompose = $('#step-compose')
     const stepDone = $('#step-done')
-    const inviteError = $('#invite-error')
+    const pickerEmpty = $('#picker-empty')
+    const previewPane = $('#preview-pane')
     const formError = $('#form-error')
 
     const previewImg = $('#preview-img')
@@ -42,22 +43,11 @@
     let naturalHeight = 0
     let gpsLat = null
     let gpsLng = null
-    let activeCallSlug = ''
 
     const params = new URLSearchParams(location.search)
     const fromParam = (params.get('from') || '').toLowerCase()
     if (PRESET_PLACES[fromParam]) {
         placeInput.value = PRESET_PLACES[fromParam]
-        if (fromParam === 'tianmu') activeCallSlug = 'tianmu'
-    }
-
-    function showStep(step) {
-        stepInvite.hidden = step !== 'invite'
-        stepCompose.hidden = step !== 'compose'
-        stepDone.hidden = step !== 'done'
-        window.scrollTo({ top: 0, behavior: 'smooth' })
-        if (step === 'compose') $('#compose-heading').focus({ preventScroll: true })
-        if (step === 'done') $('#done-heading').focus({ preventScroll: true })
     }
 
     function formatSize(bytes) {
@@ -65,18 +55,31 @@
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
     }
 
+    function resetPhoto() {
+        if (previewUrl) URL.revokeObjectURL(previewUrl)
+        selectedFile = null
+        previewUrl = ''
+        naturalWidth = 0
+        naturalHeight = 0
+        gpsLat = null
+        gpsLng = null
+        gpsStatus.textContent = ''
+        clearGpsBtn.hidden = true
+        previewPane.hidden = true
+        pickerEmpty.hidden = false
+    }
+
     function handleFile(file) {
-        inviteError.textContent = ''
         formError.textContent = ''
         if (!file) return
         if (!file.type || !file.type.startsWith('image/')) {
-            inviteError.textContent = isEn
+            formError.textContent = isEn
                 ? 'Please choose an image file (JPG, PNG, WebP, AVIF, or HEIC).'
                 : '请选择图片文件（JPG / PNG / WebP / AVIF / HEIC）。'
             return
         }
         if (file.size > 20 * 1024 * 1024) {
-            inviteError.textContent = isEn
+            formError.textContent = isEn
                 ? 'Please keep photos under 20 MB.'
                 : '照片请控制在 20 MB 以内。'
             return
@@ -97,17 +100,19 @@
         }
         previewImg.src = previewUrl
         previewInfo.textContent = `${file.name} (${formatSize(file.size)})`
-        showStep('compose')
+        pickerEmpty.hidden = true
+        previewPane.hidden = false
     }
 
-    $('#btn-choose').onclick = () => fileInput.click()
+    pickerEmpty.onclick = () => fileInput.click()
     $('#btn-change').onclick = () => fileInput.click()
-    $('#btn-cancel').onclick = () => showStep('invite')
     $('#btn-another').onclick = () => {
         form.reset()
-        selectedFile = null
-        activeCallSlug = ''
-        showStep('invite')
+        resetPhoto()
+        stepDone.hidden = true
+        headEl.hidden = false
+        stepCompose.hidden = false
+        window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
     fileInput.onchange = () => {
@@ -115,19 +120,7 @@
         fileInput.value = ''
     }
 
-    // Bind open-call buttons (including dynamically loaded ones)
-    function bindCallButtons(root = document) {
-        for (const btn of root.querySelectorAll('[data-call-slug]')) {
-            btn.onclick = () => {
-                activeCallSlug = btn.dataset.callSlug || ''
-                if (btn.dataset.callPlace) placeInput.value = btn.dataset.callPlace
-                fileInput.click()
-            }
-        }
-    }
-    bindCallButtons()
-
-    // Drag & drop
+    // Drag & drop anywhere on page
     let dragDepth = 0
     window.addEventListener('dragenter', (e) => {
         if (!e.dataTransfer?.types?.includes('Files')) return
@@ -148,7 +141,14 @@
         dragDepth = 0
         dropZone.hidden = true
         const file = e.dataTransfer?.files?.[0]
-        if (file) handleFile(file)
+        if (file) {
+            if (!stepDone.hidden) {
+                stepDone.hidden = true
+                headEl.hidden = false
+                stepCompose.hidden = false
+            }
+            handleFile(file)
+        }
     })
 
     // Minimal local JPEG EXIF GPS reader (runs ONLY when user clicks the button)
@@ -221,7 +221,10 @@
     }
 
     $('#btn-gps').onclick = async () => {
-        if (!selectedFile) return
+        if (!selectedFile) {
+            gpsStatus.textContent = isEn ? 'Choose a photo first.' : '请先在左侧选择照片。'
+            return
+        }
         try {
             const coords = await readJpegGps(selectedFile)
             if (!coords) {
@@ -255,16 +258,13 @@
         canvas.height = H
         const ctx = canvas.getContext('2d')
 
-        // Paper background
         ctx.fillStyle = '#f7f5ee'
         ctx.fillRect(0, 0, W, H)
 
-        // Subtle outer border
         ctx.strokeStyle = 'rgba(32, 53, 46, 0.2)'
         ctx.lineWidth = 2
         ctx.strokeRect(26, 26, W - 52, H - 52)
 
-        // Photo area (cover crop)
         const pad = 64
         const imgW = W - pad * 2
         const imgH = 680
@@ -285,7 +285,6 @@
             ctx.drawImage(previewImg, sx, sy, sw, sh, pad, pad, imgW, imgH)
         }
 
-        // Caption & metadata footer
         const baseY = pad + imgH + 62
         ctx.fillStyle = '#20352e'
         ctx.font = '500 34px "Songti SC", STSong, Georgia, serif'
@@ -297,7 +296,6 @@
         const metaLine = [credit || (isEn ? 'Reader submission' : '读者来稿'), today, code].join('  ·  ')
         ctx.fillText(metaLine, pad, baseY + 42)
 
-        // Square cinnabar seal
         const sealX = W - pad - 68
         const sealY = baseY - 30
         ctx.fillStyle = '#aa3927'
@@ -311,7 +309,6 @@
         ctx.textBaseline = 'middle'
         ctx.fillText('九', sealX + 34, sealY + 36)
 
-        // Postmark circle next to seal
         const cx = sealX - 88
         const cy = sealY + 34
         ctx.strokeStyle = 'rgba(170, 57, 39, 0.78)'
@@ -339,7 +336,8 @@
         e.preventDefault()
         formError.textContent = ''
         if (!selectedFile) {
-            formError.textContent = isEn ? 'Please choose a photo first.' : '请先选择照片。'
+            formError.textContent = isEn ? 'Please choose a photo first.' : '请先选择要投稿的照片。'
+            pickerEmpty.focus()
             return
         }
         const place = placeInput.value.trim()
@@ -369,7 +367,6 @@
             fd.append('shot_date', dateInput.value.trim())
             fd.append('story', storyInput.value.trim())
             fd.append('contact', contactInput.value.trim())
-            if (activeCallSlug) fd.append('call_slug', activeCallSlug)
             if (gpsLat !== null && gpsLng !== null) {
                 fd.append('lat', String(gpsLat))
                 fd.append('lng', String(gpsLng))
@@ -385,7 +382,11 @@
 
             doneCode.textContent = data.code
             renderPostcard({ code: data.code, place, credit: creditInput.value.trim() })
-            showStep('done')
+            headEl.hidden = true
+            stepCompose.hidden = true
+            stepDone.hidden = false
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+            $('#done-heading').focus({ preventScroll: true })
         } catch (err) {
             formError.textContent = err instanceof Error ? err.message : String(err)
         } finally {
@@ -393,36 +394,4 @@
             submitBtn.textContent = origLabel
         }
     }
-
-    // Load additional open calls from D1 (/api/calls)
-    fetch('/api/calls')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((data) => {
-            if (!data?.calls?.length) return
-            const extras = data.calls.filter((c) => c.slug !== 'tianmu')
-            const box = $('#extra-calls')
-            if (!extras.length || !box) return
-            box.innerHTML = extras
-                .map((c) => {
-                    const region = isEn ? c.region_en || c.region_zh : c.region_zh
-                    const title = isEn ? c.title_en || c.title_zh : c.title_zh
-                    const summary = isEn ? c.summary_en || c.summary_zh : c.summary_zh
-                    const btnText = isEn ? 'Share a photo →' : '投稿这一主题 →'
-                    const esc = (s) =>
-                        String(s || '')
-                            .replaceAll('&', '&amp;')
-                            .replaceAll('<', '&lt;')
-                            .replaceAll('>', '&gt;')
-                            .replaceAll('"', '&quot;')
-                    return `<article class="ct-call-card">
-                        <small>${esc(region)}</small>
-                        <h4>${esc(title)}</h4>
-                        <p>${esc(summary)}</p>
-                        <button type="button" class="ct-btn-ghost" data-call-slug="${esc(c.slug)}" data-call-place="${esc(region || title)}">${btnText}</button>
-                    </article>`
-                })
-                .join('')
-            bindCallButtons(box)
-        })
-        .catch(() => {})
 })()
