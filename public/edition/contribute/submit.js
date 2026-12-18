@@ -285,6 +285,7 @@
 
         try {
             const fd = new FormData()
+            fd.append('website', ($('#f-trap')?.value || '').trim())
             fd.append('photo', selectedFile)
             fd.append('place', place)
             fd.append('rights', '1')

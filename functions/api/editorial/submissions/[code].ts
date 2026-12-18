@@ -50,3 +50,18 @@ export const onRequestPatch: PagesFunction<Env> = async ({ request, env, params 
     const updated = await env.DB.prepare('SELECT * FROM submissions WHERE code = ?').bind(code).first()
     return json({ ok: true, submission: updated })
 }
+
+export const onRequestDelete: PagesFunction<Env> = async ({ request, env, params }) => {
+    if (!(await isAuthenticated(request, env))) return unauthorized()
+    const code = String(params.code || '').trim()
+    if (!code) return json({ ok: false, error: 'Missing code' }, 400)
+
+    const row = await env.DB.prepare('SELECT r2_key FROM submissions WHERE code = ?')
+        .bind(code)
+        .first<{ r2_key: string }>()
+    if (!row) return json({ ok: false, error: 'Not found' }, 404)
+
+    await env.PHOTOS.delete(row.r2_key).catch(() => {})
+    await env.DB.prepare('DELETE FROM submissions WHERE code = ?').bind(code).run()
+    return json({ ok: true, deleted: code })
+}

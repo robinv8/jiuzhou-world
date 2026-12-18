@@ -162,6 +162,7 @@
                     <button type="button" class="ed-btn" id="m-save">保存修改</button>
                     <button type="button" class="ed-btn ed-btn-red" id="m-cite">复制 AI 引用</button>
                     <a class="ed-btn ed-btn-ghost" href="/api/editorial/photo/${encodeURIComponent(item.code)}?download=1">下载原图</a>
+                    <button type="button" class="ed-btn ed-btn-ghost" id="m-delete" style="color:var(--red);margin-left:auto;">彻底删除</button>
                 </div>
             </div>
         </div>`
@@ -207,6 +208,20 @@
             }
             dialog.close()
             showToast(`已更新 ${item.code}`)
+            loadSubmissions()
+        }
+        dialog.querySelector('#m-delete').onclick = async () => {
+            if (!confirm(`确定彻底删除 ${item.code} 吗？将同时删除数据库记录与 R2 原图，无法恢复。`)) return
+            const res = await fetch(`/api/editorial/submissions/${encodeURIComponent(item.code)}`, {
+                method: 'DELETE',
+            })
+            const data = await res.json().catch(() => ({}))
+            if (!res.ok || !data.ok) {
+                showToast(data.error || '删除失败')
+                return
+            }
+            dialog.close()
+            showToast(`已彻底删除 ${item.code}`)
             loadSubmissions()
         }
         dialog.showModal()
