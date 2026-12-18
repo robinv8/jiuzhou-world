@@ -13,8 +13,8 @@ const atlasHref = `${lang === 'zh' ? '' : '/en'}/#atlas`
 const toggleHref = switchLocalePath(path, isEn ? 'zh' : 'en')
 const title = isEn ? 'Photo submissions · Jiuzhou' : '摄影投稿 · 九州志'
 const desc = isEn
-    ? 'Submit your real photographs of China to Jiuzhou. You keep copyright; editors review every submission before publication.'
-    : '向九州志提交本人实拍的中国山河与日常照片，版权归作者，经编辑审核后收录。'
+    ? 'Share your real photographs of China with Jiuzhou. You keep copyright; editors review every submission before publication.'
+    : '把你镜头里的真实中国寄给九州志。版权归作者，经编辑审核后收录。'
 ---
 
 <!doctype html>
@@ -22,7 +22,7 @@ const desc = isEn
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <meta name="theme-color" content="#f7f5ee" />
+    <meta name="theme-color" content="#f8f5ec" />
     <title>{title}</title>
     <meta name="description" content={desc} />
     <link rel="canonical" href={`https://jiuzhou.world${path}`} />
@@ -30,585 +30,767 @@ const desc = isEn
     <link rel="alternate" hreflang="en" href="https://jiuzhou.world/en/contribute/" />
     <link rel="alternate" hreflang="x-default" href="https://jiuzhou.world/contribute/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="/edition/reading.css" />
-    <link rel="stylesheet" href="/edition/reading-frame.css" />
     <style>
-        body.ct-body {
-            margin: 0;
-            background: var(--rf-paper);
-            color: var(--rf-ink);
-            font-family: var(--rf-serif);
-            -webkit-font-smoothing: antialiased;
+        :root {
+            --paper: #f8f5ec;
+            --ink: #15342e;
+            --red: #a23824;
+            --muted: #52625a;
+            --hair: #29453845;
+            --song: "Songti SC", STSong, "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
+            --roman: Georgia, "Times New Roman", serif;
+            --face: var(--song);
+            font-family: var(--face);
+            color: var(--ink);
+            background: var(--paper);
+            scroll-padding-top: 24px;
         }
-        html[lang="en"] body.ct-body {
-            font-family: var(--rf-latin);
+        :root[lang="en"] {
+            --face: var(--roman);
         }
-        .ct-wrap {
-            width: min(87%, 1200px);
-            margin-inline: auto;
-        }
-        .ct-drop {
-            position: fixed;
-            inset: 16px;
-            z-index: 60;
-            display: grid;
-            place-items: center;
-            background: rgba(247, 245, 238, 0.94);
-            border: 2px dashed var(--rf-cinnabar);
-            font-size: clamp(22px, 2.4vw, 34px);
-            letter-spacing: 0.14em;
-            color: var(--rf-cinnabar);
-            pointer-events: none;
-        }
-        .ct-drop[hidden] {
-            display: none;
-        }
-        .ct-head {
-            padding: clamp(44px, 5.5vw, 76px) 0 clamp(28px, 3.2vw, 44px);
-            border-bottom: 1px solid var(--rf-rule);
-        }
-        .ct-head h1,
-        .ct-done h1 {
-            margin: 0.42em 0 0;
-            font-weight: 500;
-            font-size: clamp(32px, 3.8vw, 54px);
-            line-height: 1.24;
-            letter-spacing: 0.08em;
-        }
-        html[lang="en"] .ct-head h1,
-        html[lang="en"] .ct-done h1 {
-            letter-spacing: 0.01em;
-        }
-        .ct-lead {
-            margin: 0.85em 0 0;
-            font-size: clamp(15.5px, 1.12vw, 18px);
-            line-height: 1.85;
-            color: var(--rf-dim);
-            max-width: 40em;
-        }
-
-        /* Direct Form Layout */
-        .ct-compose {
-            padding: clamp(32px, 4vw, 56px) 0 clamp(52px, 6vw, 84px);
-            display: grid;
-            grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-            gap: clamp(28px, 4.8vw, 68px);
-            align-items: start;
-        }
-        .ct-compose[hidden],
-        .ct-done[hidden] {
-            display: none;
-        }
-
-        /* Photo upload / preview box */
-        .ct-uploader {
-            background: var(--rf-paper-soft);
-            border: 1px solid var(--rf-rule);
-            padding: 16px;
-        }
-        .ct-picker-empty {
-            width: 100%;
-            min-height: 360px;
-            border: 1.5px dashed var(--rf-rule-strong);
-            background: #fcfbf7;
-            color: var(--rf-ink);
+        * { box-sizing: border-box; }
+        body, h1, h2, h3, p, figure, ol { margin: 0; }
+        [hidden] { display: none !important; }
+        body {
+            font: 400 clamp(16px, 1.23vw, 21px)/1.88 var(--face);
+            letter-spacing: 0.035em;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 32px 24px;
-            text-align: center;
-            cursor: pointer;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        :root[lang="en"] body {
+            letter-spacing: 0;
+            line-height: 1.65;
+        }
+        a, button, input, textarea {
+            color: inherit;
+            background: none;
             font: inherit;
-            transition: border-color 0.2s ease, background 0.2s ease;
+            letter-spacing: inherit;
+            border: 0;
+            padding: 0;
+            text-decoration: none;
         }
-        .ct-picker-empty:hover {
-            border-color: var(--rf-cinnabar);
-            background: #fffdf8;
+        a, button { cursor: pointer; }
+        a:hover, button:hover {
+            text-decoration: underline;
+            text-underline-offset: 0.35em;
         }
-        .ct-picker-empty[hidden] {
-            display: none;
-        }
-        .ct-picker-empty svg {
-            width: 40px;
-            height: 40px;
-            stroke: var(--rf-cinnabar);
-            stroke-width: 1.3;
-            fill: none;
-        }
-        .ct-picker-empty strong {
-            font-weight: 500;
-            font-size: 18px;
-            letter-spacing: 0.1em;
-        }
-        .ct-picker-empty span {
-            font-size: 13.5px;
-            color: var(--rf-muted);
-            line-height: 1.7;
-            max-width: 24em;
-        }
-        .ct-preview-pane[hidden] {
-            display: none;
-        }
-        .ct-preview-pane img {
-            width: 100%;
-            max-height: 62vh;
-            object-fit: contain;
-            display: block;
-            background: #1a2823;
-        }
-        .ct-preview-meta {
-            margin-top: 12px;
+        :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+        img, svg { display: block; }
+        img { width: 100%; height: auto; }
+        svg:not(.postmark) { fill: none; stroke: currentColor; stroke-width: 1.35; }
+
+        .paper { width: min(88%, 1500px); margin-inline: auto; }
+
+        /* Header matching Codex compose-1440 / card-1440 */
+        header {
+            height: clamp(84px, 7vw, 115px);
+            border-bottom: 1px solid var(--hair);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            font-size: 13.5px;
-            color: var(--rf-dim);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .brand:hover, .solid:hover, .drop-mount:hover { text-decoration: none; }
+        .brand strong {
+            font: 600 clamp(26px, 2.1vw, 36px)/1 var(--song);
+            letter-spacing: 0.14em;
+        }
+        .brand small {
+            font: normal 12px/1.3 var(--roman);
+            letter-spacing: 0.16em;
+            padding-left: 21px;
+            border-left: 1px solid var(--hair);
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            font-size: clamp(15px, 1.08vw, 18px);
+            gap: clamp(22px, 2.8vw, 52px);
+            letter-spacing: 0.09em;
+        }
+        :root[lang="en"] nav { letter-spacing: 0; }
+        nav .language {
+            font: 16px var(--roman);
+            border-left: 1px solid var(--hair);
+            padding-left: clamp(18px, 2.2vw, 38px);
         }
 
-        /* Form fields */
-        .ct-form {
+        /* Drag overlay */
+        #drop {
+            position: fixed;
+            inset: 0;
+            background: #112f29f0;
+            z-index: 1200;
+            display: grid;
+            place-items: center;
+            pointer-events: none;
+            color: var(--paper);
+            font-size: clamp(24px, 4vw, 56px);
+            letter-spacing: 0.12em;
+            outline: 1px dashed #e4d3ab99;
+            outline-offset: -25px;
+        }
+
+        main { flex: 1; }
+
+        /* Direct Compose Layout (Codex compose-1440) */
+        #compose, #keepsake {
+            display: grid;
+            align-items: center;
+            justify-content: space-between;
+            grid-template-columns: 52% 40%;
+            min-height: calc(100svh - clamp(84px, 7vw, 115px));
+            padding-block: clamp(36px, 4.2vw, 84px);
+        }
+        .kicker {
+            display: flex;
+            align-items: center;
+            gap: 1.1em;
+            font-size: clamp(14px, 1.05vw, 18px);
+            letter-spacing: 0.22em;
+            color: var(--red);
+        }
+        .kicker::before {
+            content: "";
+            width: 2.6em;
+            height: 1px;
+            background: currentColor;
+        }
+        :root[lang="en"] .kicker {
+            letter-spacing: 0.13em;
+            font-size: clamp(12px, 0.95vw, 15px);
+            text-transform: uppercase;
+        }
+        #compose-title, #done-title {
+            font-weight: 500;
+            font-size: clamp(36px, 3.5vw, 65px);
+            margin: 0.36em 0 0.72em;
+            letter-spacing: 0.045em;
+            line-height: 1.24;
+            outline: none;
+        }
+        :root[lang="en"] #compose-title,
+        :root[lang="en"] #done-title {
+            letter-spacing: -0.035em;
+            text-wrap: balance;
+        }
+
+        /* Left photo column */
+        .photo-column, #draft { min-width: 0; }
+        .drop-mount {
+            width: 100%;
+            aspect-ratio: 3 / 2;
+            border: 1px dashed #29453866;
+            background: #f3efe266;
             display: flex;
             flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 36px 28px;
+            text-align: center;
+            color: var(--ink);
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+        .drop-mount:hover {
+            border-color: var(--red);
+            background: #f3efe2b8;
+        }
+        .drop-mount svg {
+            width: 44px;
+            height: 44px;
+            stroke: var(--red);
+            stroke-width: 1.15;
+        }
+        .drop-mount strong {
+            font-weight: 500;
+            font-size: clamp(20px, 1.65vw, 28px);
+            letter-spacing: 0.08em;
+        }
+        .drop-mount span {
+            font-size: 14px;
+            color: var(--muted);
+            letter-spacing: 0.04em;
+            line-height: 1.7;
+        }
+        .paper-photo {
+            width: fit-content;
+            max-width: 100%;
+            margin: auto;
+        }
+        #preview {
+            max-height: 62svh;
+            max-width: 100%;
+            object-fit: contain;
+            width: auto;
+            margin-inline: auto;
+        }
+        .paper-photo figcaption {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5em 1.5em;
+            margin-top: 12px;
+            font: 14px/1.55 var(--roman);
+            color: var(--muted);
+        }
+        #photo-credit {
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            flex: 1 1 110px;
+        }
+        .paper-photo button {
+            font: 15px var(--face);
+            color: var(--red);
+            min-height: 40px;
+        }
+
+        /* Right stationery form */
+        #draft {
+            font-size: clamp(16px, 1.16vw, 20px);
+        }
+        .place-line {
+            display: flex;
+            gap: 0.75em;
+            align-items: center;
+            border-bottom: 1px solid var(--ink);
+            color: var(--red);
+        }
+        .place-line svg { width: 22px; flex: none; }
+        #draft #where {
+            width: 100%;
+            margin: 0;
+            padding: 0.48em 0;
+            min-width: 0;
+            border: 0;
+            font-size: 1.12em;
+            color: var(--ink);
+        }
+        #draft #where:focus { outline: none; }
+        .place-line:focus-within {
+            border-bottom-color: var(--red);
+            box-shadow: 0 1px 0 var(--red);
+        }
+        input::placeholder, textarea::placeholder {
+            color: #687169;
+            opacity: 1;
+        }
+        .location-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0 1.3em;
+            padding: 0.2em 0;
+        }
+        .location-tools button {
+            font-size: 14.5px;
+            min-height: 40px;
+            letter-spacing: 0.02em;
+            color: var(--red);
+        }
+        .pin-values {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* Optional collapsible details */
+        #extra {
+            border-block: 1px solid var(--hair);
+            margin-top: 1.15em;
+            font-size: 16px;
+        }
+        #extra summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            gap: 0.9em;
+            padding-block: 0.7em;
+        }
+        #extra summary::-webkit-details-marker { display: none; }
+        #extra small { font-size: 14px; color: var(--muted); }
+        #extra summary::after {
+            content: "+";
+            font: 24px var(--roman);
+            margin-left: auto;
+        }
+        #extra[open] summary::after { content: "−"; }
+        #extra[open] summary { margin-bottom: 0.6em; }
+        #extra label {
+            display: block;
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+        #extra input, #extra textarea {
+            display: block;
+            width: 100%;
+            border-bottom: 1px solid var(--hair);
+            padding: 0.48em 0;
+            margin-bottom: 1.15em;
+            font-size: 16px;
+            color: var(--ink);
+            line-height: 1.6;
+        }
+        #extra textarea { resize: vertical; min-height: 3.4em; }
+        #extra input:focus, #extra textarea:focus {
+            outline: none;
+            border-bottom-color: var(--red);
+            box-shadow: 0 1px 0 var(--red);
+        }
+        .extra-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 18px;
         }
-        .ct-row-2 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-        }
-        .ct-field {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-        .ct-field label {
-            font-size: 14px;
-            letter-spacing: 0.1em;
-            color: var(--rf-dim);
-        }
-        .ct-input,
-        .ct-textarea {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 11px 13px;
-            border: 1px solid var(--rf-rule-strong);
-            background: #fcfbf7;
-            color: var(--rf-ink);
-            font: inherit;
-            font-size: 15.5px;
-            line-height: 1.5;
-        }
-        .ct-input:focus,
-        .ct-textarea:focus {
-            outline: 2px solid var(--rf-cinnabar);
-            outline-offset: 1px;
-            border-color: var(--rf-cinnabar);
-        }
-        .ct-gps-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px 16px;
-            font-size: 13px;
-            color: var(--rf-muted);
-        }
-        .ct-consent {
+
+        .consent {
             display: flex;
             align-items: flex-start;
-            gap: 10px;
-            font-size: 14px;
-            line-height: 1.75;
-            color: var(--rf-dim);
+            gap: 0.8em;
             cursor: pointer;
-            padding-top: 4px;
+            font-size: clamp(14.5px, 1.02vw, 17px);
+            line-height: 1.72;
+            margin: 1.45em 0;
+            letter-spacing: 0.02em;
+            color: var(--ink);
         }
-        .ct-consent input {
-            margin-top: 4px;
-            width: 16px;
-            height: 16px;
-            accent-color: var(--rf-cinnabar);
+        #draft input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--ink);
+            margin: 0.28em 0 0;
+            cursor: pointer;
             flex: none;
         }
-        .ct-actions {
-            margin-top: 6px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 14px 24px;
-        }
-        .ct-btn {
+        .solid {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            padding: 0.8em 1.7em;
-            background: var(--rf-ink);
-            color: var(--rf-paper);
-            border: 0;
-            font: inherit;
-            font-size: 15px;
-            letter-spacing: 0.14em;
-            cursor: pointer;
-            text-decoration: none;
-            transition: background 0.2s ease, opacity 0.2s ease;
-        }
-        .ct-btn:hover:not(:disabled) {
-            background: var(--rf-cinnabar);
-        }
-        .ct-btn:disabled {
-            opacity: 0.55;
-            cursor: wait;
-        }
-        .ct-btn-ghost {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            min-height: 36px;
-            background: none;
-            border: 0;
-            padding: 0;
-            font: inherit;
-            font-size: 14px;
+            gap: 0.9em;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 0.88em 1.8em;
+            font-size: clamp(16px, 1.12vw, 19px);
             letter-spacing: 0.1em;
-            color: var(--rf-cinnabar);
-            cursor: pointer;
-            text-decoration: none;
+            line-height: 1.5;
+            transition: background-color 0.25s ease, opacity 0.2s ease;
         }
-        .ct-btn-ghost:hover {
-            text-decoration: underline;
-            text-underline-offset: 0.34em;
+        :root[lang="en"] .solid { letter-spacing: 0.02em; }
+        .solid:hover:not(:disabled) { background: #2d5448; }
+        .solid:disabled { opacity: 0.58; cursor: wait; }
+        .send-photo { min-width: 56%; }
+        .send-photo svg { width: 1.9em; }
+        .note {
+            font-size: 13.5px;
+            line-height: 1.65;
+            letter-spacing: 0.02em;
+            color: var(--muted);
+            margin-top: 0.9em;
         }
-        .ct-error {
-            margin: 4px 0 0;
-            color: var(--rf-cinnabar);
-            font-size: 14px;
-            line-height: 1.6;
+        .error:not(:empty) {
+            color: var(--red);
+            font-size: 14.5px;
+            margin-top: 0.9em;
         }
-        .ct-error:empty {
+
+        /* Compact guidelines below */
+        .notes {
+            padding-block: clamp(48px, 5.5vw, 88px);
+            border-top: 1px solid var(--hair);
+        }
+        .notes ol {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 0;
+            gap: 5%;
+            counter-reset: point;
+        }
+        .notes li { counter-increment: point; }
+        .notes h3 {
+            font-weight: 500;
+            font-size: clamp(20px, 1.5vw, 26px);
+            display: flex;
+            align-items: center;
+            gap: 0.8em;
+            margin-bottom: 0.65em;
+        }
+        .notes h3::before {
+            content: counter(point, decimal-leading-zero);
+            font: italic 0.85em var(--roman);
+            color: var(--red);
+        }
+        .notes p { font-size: 15px; line-height: 1.85; color: #334b40; }
+
+        /* Footer */
+        footer {
+            background: #15352e;
+            color: var(--paper);
+            padding-block: 1.9em;
+            font-size: 15px;
+        }
+        footer .paper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px 24px;
+        }
+
+        /* Deep-green Keepsake Postcard Screen (Codex card-1440) */
+        body[data-step="done"] {
+            background: #14362f;
+            color: var(--paper);
+        }
+        body[data-step="done"] :is(header, .brand small, nav .language) {
+            border-color: #ecdfbf50;
+        }
+        body[data-step="done"] :is(.notes, footer) {
             display: none;
         }
-
-        /* Done / postcard step */
-        .ct-done {
-            padding: clamp(44px, 6vw, 80px) 0 clamp(64px, 7vw, 100px);
-            display: grid;
-            grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-            gap: clamp(32px, 5vw, 68px);
+        #keepsake {
+            grid-template-columns: 58% 36%;
+            perspective: 1600px;
+        }
+        #postcard {
+            position: relative;
+            justify-self: center;
+            width: min(100%, calc(70svh * var(--ratio, 1.35)));
+            box-shadow: 0 18px 38px #03141157;
+            transform: rotate(-2.6deg);
+        }
+        #art { aspect-ratio: var(--ratio, 1.35); }
+        #seal {
+            position: absolute;
+            transform: rotate(-12.32deg);
+            transform-origin: 65.517% 50%;
+            pointer-events: none;
+        }
+        .keepsake-copy .kicker { color: #ebc199; }
+        .keepsake-copy .solid {
+            background: var(--paper);
+            color: var(--ink);
+            letter-spacing: 0.04em;
+        }
+        .keepsake-copy .solid:hover { background: #f1e1c7; }
+        .keepsake-copy .solid svg { width: 1.15em; }
+        .keepsake-actions {
+            display: flex;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 1.6em;
+            margin-top: 2em;
         }
-        .ct-postcard-wrap {
-            background: var(--rf-paper-soft);
-            padding: 16px;
-            border: 1px solid var(--rf-rule);
+        #postcard-copy {
+            font-size: clamp(16px, 1.18vw, 20px);
+            line-height: 1.9;
+            max-width: 22em;
+            color: #e0e2d2;
+            text-wrap: pretty;
         }
-        .ct-postcard-wrap img {
-            width: 100%;
-            height: auto;
-            display: block;
-            box-shadow: 0 12px 32px rgba(20, 47, 42, 0.14);
-        }
-        .ct-code-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 1.1em;
-            padding: 8px 14px;
-            background: var(--rf-paper-soft);
-            border: 1px solid var(--rf-rule-strong);
-            font: 500 15px var(--rf-latin);
+        .done-code {
+            display: inline-block;
+            margin-top: 1em;
+            padding: 4px 12px;
+            border: 1px solid #ebc19966;
+            color: #ebc199;
+            font: 15px var(--roman);
             letter-spacing: 0.08em;
-            color: var(--rf-ink);
         }
-        .ct-code-badge b {
-            color: var(--rf-cinnabar);
-            font-weight: 600;
-        }
-
-        /* Compact guidelines */
-        .ct-rules-wrap {
-            padding: clamp(36px, 4.5vw, 56px) 0 clamp(48px, 6vw, 72px);
-            border-top: 1px solid var(--rf-rule);
-        }
-        .ct-rules {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: clamp(20px, 3vw, 40px);
-        }
-        .ct-rules i {
-            font: italic 15px var(--rf-latin);
-            color: var(--rf-cinnabar);
-        }
-        .ct-rules h3 {
-            margin: 0.35em 0 0.45em;
-            font-weight: 500;
-            font-size: 17.5px;
-            letter-spacing: 0.06em;
-        }
-        .ct-rules p {
-            margin: 0;
-            font-size: 14px;
-            line-height: 1.8;
-            color: var(--rf-dim);
+        #again { min-height: 44px; font-size: 16px; }
+        .back-index {
+            display: inline-block;
+            font-size: 15px;
+            min-height: 44px;
+            margin-top: 1.3em;
+            color: #e0ceb3;
         }
 
-        @media (max-width: 860px) {
-            .ct-compose,
-            .ct-done,
-            .ct-rules,
-            .ct-row-2 {
-                grid-template-columns: 1fr;
+        @media (prefers-reduced-motion: no-preference) {
+            body[data-step="done"] #postcard {
+                animation: uncover 0.82s cubic-bezier(0.2, 0.85, 0.2, 1) both;
             }
-            .ct-picker-empty {
-                min-height: 220px;
+            @keyframes uncover {
+                from { opacity: 0.1; transform: translate3d(0, 48px, -180px) rotateX(14deg) rotate(3deg); }
             }
+            body[data-step="done"] #seal {
+                animation: stamp 0.48s 0.78s cubic-bezier(0.4, 0, 0.2, 1) both;
+            }
+            @keyframes stamp {
+                0% { opacity: 0; transform: rotate(-5deg) scale(1.9); }
+                42% { opacity: 0.26; transform: rotate(-11deg) scale(1.08); }
+                57% { opacity: 1; transform: rotate(-12.32deg) scale(0.95); }
+                77% { transform: rotate(-12.32deg) scale(1.015); }
+            }
+            body[data-step="done"] .keepsake-copy {
+                animation: reveal 0.55s 0.38s ease-out backwards;
+            }
+            @keyframes reveal {
+                from { opacity: 0; transform: translateY(12px); }
+            }
+        }
+
+        @media (max-width: 1050px) {
+            #compose { grid-template-columns: 49% 46%; }
+            #keepsake { grid-template-columns: 54% 40%; }
+        }
+        @media (max-width: 780px) {
+            header { height: 72px; }
+            .brand small { display: none; }
+            #compose, #keepsake {
+                display: block;
+                min-height: auto;
+                padding-block: 28px 56px;
+            }
+            .photo-column { margin-bottom: 28px; }
+            .drop-mount { aspect-ratio: 16 / 10; padding: 24px 18px; }
+            #preview { max-height: 36svh; }
+            .extra-pair { grid-template-columns: 1fr; gap: 0; }
+            .send-photo { width: 100%; }
+            .notes ol { display: block; }
+            .notes li + li { margin-top: 28px; }
+            #postcard {
+                max-height: 46svh;
+                margin: auto;
+                width: min(96%, calc(46svh * var(--ratio, 1.35)));
+            }
+            .keepsake-copy { padding-top: 40px; }
         }
     </style>
 </head>
-<body id="top" class="ct-body" data-lang={lang}>
-    <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden />
-    <div id="drop-zone" class="ct-drop" hidden>
-        {isEn ? 'Drop your photograph here' : '松开，放下这张照片'}
-    </div>
+<body id="top" data-lang={lang} data-step="compose">
+    <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif" hidden />
 
-    <header class="rf-masthead">
-        <div class="rf-masthead-inner">
-            <div class="rf-crumb">
-                <a class="rf-mark" href={homeHref}>
-                    <svg viewBox="0 0 56 28" aria-hidden="true">
-                        <path d="M1 23c8-2 13-19 18-15l5 6M11 23C21 21 24 2 29 2s8 16 16 19M32 18c4-2 8-10 11-8s4 10 12 12M19 24c14-6 21 6 34 1" />
-                    </svg>
-                    JIUZHOU
-                </a>
-                <span class="rf-crumb-sep" aria-hidden="true"></span>
-                <span class="rf-crumb-current">{isEn ? 'Photo submissions' : '摄影投稿'}</span>
-            </div>
-            <div class="rf-masthead-actions">
-                <a class="rf-atlas-back" href={atlasHref}>{isEn ? '← Index' : '← 山河索引'}</a>
-                <a class="rf-lang-link" href={toggleHref} lang={isEn ? 'zh-CN' : 'en'}>
-                    {isEn ? '中文' : 'EN'}
-                </a>
-            </div>
-        </div>
+    <!-- Codex hand-crafted SVG postmark template -->
+    <template id="stamp-template">
+        <svg class="postmark" viewBox="0 0 232 160" aria-hidden="true" fill="none" stroke="currentColor">
+            <defs>
+                <path id="upper" d="M98 80a54 54 0 0 1 108 0" />
+                <path id="lower" d="M87 80a65 65 0 0 0 130 0" />
+                <path id="wave" d="M3 65c24-16 41 14 68 0" />
+                <filter id="grain">
+                    <feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" result="noise" />
+                    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.5 0 0 0 -.25" result="ink" />
+                    <feComposite in="SourceGraphic" in2="ink" operator="in" />
+                </filter>
+                <g id="impression" stroke="currentColor" fill="none">
+                    <g filter="url(#grain)">
+                        <g stroke-width="1.8"><use href="#wave" /><use href="#wave" y="10" /><use href="#wave" y="20" /><use href="#wave" y="30" /></g>
+                        <circle cx="152" cy="80" r="74" stroke-width="2.8" />
+                        <circle cx="152" cy="80" r="69.5" stroke-width="1.2" />
+                        <circle cx="152" cy="80" r="49" stroke-width="1.6" />
+                        <g fill="currentColor" stroke="none">
+                            <circle cx="92" cy="80" r="2.7" />
+                            <circle cx="212" cy="80" r="2.7" />
+                            <circle cx="167" cy="53" r="6.8" />
+                        </g>
+                        <g stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9">
+                            <path d="M104 74l13-13 7 5 8-12 4-1 6-12 6 7 6 12 7 3 8 8 10-15 3 4 4 8 14 7M106 76l10-5 8-5 8 6 10-12 9 8 4-1 12 9 11-8 17 8M142 42l-2 13-5 7m13-14-2 8 4 7m29-6-1 8" />
+                            <path stroke-width="1.25" d="M125 73l4-4m14-8-3 6m15 1 6 6m-30-9 4-9m42 16 4 3m-68 1 6-3 7 3m46-3 3-5m-28 8 3-4 6 4" />
+                            <path d="M103 78h98m-94 22h90M111 104h36l10 3h35m-77 2h27l21 6h22m-65-1h18l21 8h17m-49-3h9l16 8" />
+                        </g>
+                    </g>
+                    <g stroke="none" fill="currentColor" text-anchor="middle">
+                        <text lang="zh-CN" font-size="14.5" font-weight="600" letter-spacing="3.5"><textPath href="#upper" startOffset="50%">九州志 · 摄影来信</textPath></text>
+                        <text id="post-place" font-weight="600" font-size="15"><textPath href="#lower" startOffset="50%">JIUZHOU.WORLD</textPath></text>
+                        <text id="post-date" x="152" y="94.5" font-size="15.6" letter-spacing=".6" font-weight="600"></text>
+                    </g>
+                </g>
+            </defs>
+            <use href="#impression" />
+        </svg>
+    </template>
+
+    <div id="drop" hidden>{isEn ? 'Drop your photograph here' : '松开，放下这张照片'}</div>
+
+    <header class="paper">
+        <a class="brand" href={homeHref}>
+            <strong lang="zh-CN">九州志</strong>
+            <small>JIUZHOU.WORLD</small>
+        </a>
+        <nav aria-label={isEn ? 'Submission navigation' : '投稿导航'}>
+            <a href={atlasHref}>{isEn ? '← Index' : '← 山河索引'}</a>
+            <a class="language" href={toggleHref} lang={isEn ? 'zh-CN' : 'en'}>
+                {isEn ? '中文' : 'EN'}
+            </a>
+        </nav>
     </header>
 
-    <main class="ct-wrap">
-        <header class="ct-head" id="ct-head">
-            <div class="rf-kicker">
-                <i>{isEn ? 'Open' : '投稿'}</i>
-                <span>{isEn ? 'Photo submissions' : '摄影投稿'}</span>
-            </div>
-            <h1>{isEn ? 'Share a photograph of China' : '寄来你镜头里的中国'}</h1>
-            <p class="ct-lead">
-                {isEn
-                    ? 'Choose a real photograph you took, note where it was taken, and send it to our editors. You keep copyright.'
-                    : '选一张你亲手拍下的实景照片，写下拍摄地点即可投递。版权归你，经编辑核对后收录。'}
-            </p>
-        </header>
-
-        <!-- Direct Submission Form -->
-        <section id="step-compose" class="ct-compose" aria-label={isEn ? 'Photo submission form' : '摄影投稿表单'}>
-            <div class="ct-uploader">
-                <button type="button" id="picker-empty" class="ct-picker-empty">
+    <main>
+        <!-- Direct Form (Codex compose-1440 style) -->
+        <section id="compose" class="paper" aria-labelledby="compose-title">
+            <div class="photo-column">
+                <button type="button" id="drop-mount" class="drop-mount">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="2" y="3" width="20" height="18" rx="1" />
-                        <path d="M2 17l5.5-5.5 4.5 4.5 3.5-3.5L22 18" />
-                        <circle cx="16.5" cy="8.5" r="1.6" />
+                        <rect x="2" y="3" width="20" height="18" />
+                        <path d="M2 18l6-6 5 5 4-4 5 5" />
+                        <circle cx="16" cy="8" r="1.8" />
                     </svg>
-                    <strong>{isEn ? 'Choose or drop a photograph' : '点击选择照片，或直接拖到这里'}</strong>
+                    <strong>{isEn ? 'Choose a photograph' : '选择一张实拍照片'}</strong>
                     <span>
                         {isEn
-                            ? 'JPG, PNG, WebP, AVIF or HEIC · up to 20 MB'
-                            : '支持 JPG / PNG / WebP / AVIF / HEIC · 20 MB 以内'}
+                            ? 'Or drop an image anywhere on this page · JPG / PNG / WebP / HEIC · up to 20 MB'
+                            : '也可以直接拖入页面 · 支持 JPG / PNG / WebP / HEIC · 20 MB 以内'}
                     </span>
                 </button>
 
-                <div id="preview-pane" class="ct-preview-pane" hidden>
-                    <img id="preview-img" alt={isEn ? 'Selected photograph' : '所选照片预览'} />
-                    <div class="ct-preview-meta">
-                        <span id="preview-info"></span>
-                        <button type="button" class="ct-btn-ghost" id="btn-change">
-                            {isEn ? 'Change photo' : '更换照片'}
-                        </button>
-                    </div>
-                </div>
+                <figure id="photo-figure" class="paper-photo" hidden>
+                    <img id="preview" alt={isEn ? 'Selected photograph' : '所选照片'} />
+                    <figcaption>
+                        <span id="photo-credit"></span>
+                        <button type="button" id="choose-another">{isEn ? 'Change photo' : '更换照片'}</button>
+                    </figcaption>
+                </figure>
             </div>
 
-            <form id="submit-form" class="ct-form" novalidate>
-                <div class="ct-field">
-                    <label for="f-place">{isEn ? 'Location *' : '拍摄地点 *'}</label>
+            <form id="draft" novalidate>
+                <p class="kicker">{isEn ? 'Photo submissions · Real photographs' : '摄影投稿 · 真实实拍'}</p>
+                <h1 id="compose-title" tabindex="-1">{isEn ? 'Where was this taken?' : '这是哪里？'}</h1>
+
+                <label class="place-line">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 10q0 5-8 13Q4 15 4 10a8 8 0 0 1 16 0Z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
                     <input
-                        id="f-place"
+                        id="where"
                         name="place"
-                        class="ct-input"
+                        aria-label={isEn ? 'Location' : '拍摄地点'}
                         required
                         maxlength="80"
                         autocomplete="off"
-                        placeholder={isEn ? 'e.g. West Lake, Hangzhou or Xingping, Guilin' : '如：浙江临安天目山、广西桂林兴坪'}
+                        placeholder={isEn ? 'Village, city or landmark' : '输入地名，如：浙江临安天目山'}
                     />
-                    <div class="ct-gps-row">
-                        <button type="button" class="ct-btn-ghost" id="btn-gps">
-                            {isEn ? 'Read GPS from JPEG' : '从照片读取 GPS（可选）'}
-                        </button>
-                        <span id="gps-status"></span>
-                        <button type="button" class="ct-btn-ghost" id="btn-clear-gps" hidden>
-                            {isEn ? 'Clear' : '清除坐标'}
-                        </button>
+                </label>
+
+                <div class="location-tools">
+                    <button id="read-gps" type="button">{isEn ? 'Use photo GPS' : '读取照片定位'}</button>
+                    <span id="gps-message" class="pin-values" role="status"></span>
+                    <button type="button" id="remove-pin" hidden>{isEn ? 'Remove' : '移除坐标'}</button>
+                </div>
+
+                <details id="extra">
+                    <summary>
+                        <span>{isEn ? 'Credit, date & story' : '署名、时间与故事'}</span>
+                        <small>{isEn ? 'Optional' : '选填'}</small>
+                    </summary>
+                    <div class="extra-pair">
+                        <label>
+                            <span>{isEn ? 'Photo credit' : '摄影署名'}</span>
+                            <input name="credit" id="f-credit" maxlength="60" placeholder={isEn ? 'Name or pen name' : '姓名或笔名，不填匿名'} />
+                        </label>
+                        <label>
+                            <span>{isEn ? 'Date taken' : '拍摄时间'}</span>
+                            <input name="shot_date" id="f-date" maxlength="32" placeholder={isEn ? 'e.g. Oct 2025' : '如：2025 年 10 月'} />
+                        </label>
                     </div>
-                </div>
+                    <label>
+                        <span>{isEn ? 'Behind the photo' : '照片背后的故事'}</span>
+                        <textarea name="story" id="f-story" maxlength="500" rows="2" placeholder={isEn ? 'What made you stop that day?' : '当时，是什么让你停下脚步？'}></textarea>
+                    </label>
+                    <label>
+                        <span>{isEn ? 'Email (private, for editors only)' : '联系邮箱（仅编辑核实用，不公开）'}</span>
+                        <input name="contact" id="f-contact" type="email" maxlength="100" placeholder="name@example.com" />
+                    </label>
+                </details>
 
-                <div class="ct-row-2">
-                    <div class="ct-field">
-                        <label for="f-credit">{isEn ? 'Photo credit (optional)' : '摄影署名（选填）'}</label>
-                        <input
-                            id="f-credit"
-                            name="credit"
-                            class="ct-input"
-                            maxlength="60"
-                            placeholder={isEn ? 'Name or pen name' : '姓名或笔名，留空匿名'}
-                        />
-                    </div>
-                    <div class="ct-field">
-                        <label for="f-date">{isEn ? 'Date taken (optional)' : '拍摄时间（选填）'}</label>
-                        <input
-                            id="f-date"
-                            name="shot_date"
-                            class="ct-input"
-                            maxlength="32"
-                            placeholder={isEn ? 'e.g. Oct 2025' : '如：2025 年 10 月'}
-                        />
-                    </div>
-                </div>
-
-                <div class="ct-field">
-                    <label for="f-story">{isEn ? 'Story behind the photo (optional)' : '照片背后的故事（选填）'}</label>
-                    <textarea
-                        id="f-story"
-                        name="story"
-                        class="ct-textarea"
-                        rows="3"
-                        maxlength="500"
-                        placeholder={isEn ? 'What made you stop that day?' : '当时，是什么让你停下脚步？'}
-                    ></textarea>
-                </div>
-
-                <div class="ct-field">
-                    <label for="f-contact">{isEn ? 'Email (optional, private)' : '联系邮箱（选填，仅编辑核实用，不公开）'}</label>
-                    <input
-                        id="f-contact"
-                        name="contact"
-                        type="email"
-                        class="ct-input"
-                        maxlength="100"
-                        placeholder="name@example.com"
-                    />
-                </div>
-
-                <label class="ct-consent">
+                <label class="consent">
                     <input type="checkbox" id="f-rights" name="rights" required />
                     <span>
                         {isEn
-                            ? 'I confirm this is my own real photograph (not AI-generated or copied). I keep the copyright and grant Jiuzhou non-commercial display permission with my chosen credit.'
-                            : '我确认这是本人拍摄的真实照片（非转载、非 AI 生成），版权归我所有，同意九州志在网站进行非商业展示并按我的意愿署名。'}
+                            ? 'This is my own real photograph. I keep the copyright and allow non-commercial display on jiuzhou.world with my credit.'
+                            : '我确认这是本人拍摄的实景原作，版权归我所有，同意九州志非商业展示并按意愿署名。'}
                     </span>
                 </label>
 
-                <div class="ct-actions">
-                    <button type="submit" class="ct-btn" id="btn-submit">
-                        {isEn ? 'Send photograph →' : '寄出这张照片 →'}
-                    </button>
-                </div>
-                <p id="form-error" class="ct-error" role="alert"></p>
+                <button type="submit" class="solid send-photo" id="btn-submit">
+                    <span>{isEn ? 'Send photograph' : '寄出照片'}</span>
+                    <svg viewBox="0 0 34 14" aria-hidden="true"><path d="M0 7h32l-7-6m7 6-7 6" /></svg>
+                </button>
+                <p class="note">
+                    {isEn
+                        ? 'Reviewed by editors before publication. You will receive a keepsake postcard once uploaded.'
+                        : '原图送达编辑部收件箱，审核后择优刊用，不自动发布。寄出后会为你盖戳生成一张山河明信片。'}
+                </p>
+                <p id="form-error" class="error" role="alert"></p>
             </form>
         </section>
 
-        <!-- Step 2: Confirmation & Postcard -->
-        <section id="step-done" class="ct-done" hidden aria-labelledby="done-heading">
-            <div class="ct-postcard-wrap">
-                <img id="postcard-img" alt={isEn ? 'Your Jiuzhou postcard' : '九州志山河明信片'} />
+        <!-- Keepsake Postcard Screen (Codex card-1440 style) -->
+        <section id="keepsake" class="paper" hidden aria-labelledby="done-title">
+            <div id="postcard" aria-label={isEn ? 'Your Jiuzhou postcard' : '你的山河明信片'}>
+                <img id="art" alt={isEn ? 'Postcard' : '山河明信片'} />
+                <img id="seal" alt="" />
             </div>
-            <div>
-                <div class="rf-kicker">
-                    <i>{isEn ? 'Received' : '已收稿'}</i>
-                    <span>{isEn ? 'Jiuzhou keepsake' : '九州志 · 山河留念'}</span>
-                </div>
-                <h1 id="done-heading" tabindex="-1">
-                    {isEn ? 'Thank you. We received your photo.' : '照片已收到，谢你寄来这一景。'}
-                </h1>
-                <div class="ct-code-badge">
-                    <span>{isEn ? 'Submission ID' : '来稿编号'}</span>
-                    <b id="done-code"></b>
-                </div>
-                <p class="ct-lead">
+            <div class="keepsake-copy">
+                <p class="kicker">{isEn ? 'A keepsake from Jiuzhou' : '九州志 · 山河留念'}</p>
+                <h1 id="done-title" tabindex="-1">{isEn ? 'Your postcard is ready.' : '你的山河明信片'}</h1>
+                <p id="postcard-copy">
                     {isEn
-                        ? 'Your original photograph is now in our editors’ inbox. Every photo is verified before appearing on jiuzhou.world.'
-                        : '原图已送达九州志编辑部收件箱。刊登前编辑会核对地点、时间与署名信息。这张明信片留给你作纪念。'}
+                        ? 'Your photograph has reached our editors’ inbox. Thank you for sharing your view of China.'
+                        : '照片已送达九州志编辑部收件箱，谢你寄来这一景。这张带邮戳的明信片留给你作纪念。'}
                 </p>
-                <div class="ct-actions" style="margin-top: 2em;">
-                    <a id="btn-download" class="ct-btn" download="jiuzhou-postcard.jpg">
-                        {isEn ? 'Save postcard' : '保存明信片'}
+                <span class="done-code" id="done-code"></span>
+                <div class="keepsake-actions">
+                    <a class="solid" id="download" download="jiuzhou.jpg">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v15l-6-6m6 6 6-6M3 15v6h18v-6" /></svg>
+                        <span>{isEn ? 'Save postcard' : '保存明信片'}</span>
                     </a>
-                    <button type="button" class="ct-btn-ghost" id="btn-another">
-                        {isEn ? 'Send another photo' : '再寄一张'}
-                    </button>
-                    <a class="ct-btn-ghost" href={atlasHref}>
-                        {isEn ? 'Back to Index →' : '返回山河索引 →'}
-                    </a>
+                    <button type="button" id="again">{isEn ? 'Send another' : '再寄一张'}</button>
                 </div>
+                <a class="back-index" href={atlasHref}>{isEn ? '← Back to Index' : '← 返回山河索引'}</a>
             </div>
         </section>
 
-        <!-- Compact Guidelines -->
-        <section class="ct-rules-wrap" aria-label={isEn ? 'Submission guidelines' : '投稿须知'}>
-            <ol class="ct-rules">
+        <!-- Quiet Guidelines -->
+        <section class="notes paper" id="notes" aria-label={isEn ? 'Guidelines' : '投稿须知'}>
+            <ol>
                 <li>
-                    <i>01</i>
-                    <h3>{isEn ? 'Real, original photos only' : '请寄实拍原作'}</h3>
+                    <h3>{isEn ? 'Your own photographs' : '请寄实拍原作'}</h3>
                     <p>
                         {isEn
-                            ? 'Send photographs you took yourself, including film scans. No AI images, composites, or third-party photos.'
-                            : '请投本人拍摄的真实照片，老底片扫描件也欢迎。请勿寄送转载、合成或 AI 生成图像。'}
+                            ? 'Send photographs you took yourself, including film scans. Leave out AI images, composites and other people’s work.'
+                            : '请投本人拍摄的照片，老底片的扫描件也欢迎。请勿寄送转载、拼接合成或 AI 生成的图像。'}
                     </p>
                 </li>
                 <li>
-                    <i>02</i>
-                    <h3>{isEn ? 'A place name is enough' : '写下地点即可'}</h3>
+                    <h3>{isEn ? 'A place is enough' : '写下拍摄地'}</h3>
                     <p>
                         {isEn
-                            ? 'Only the photograph, location, and permission checkbox are required. Credit, date, story, and GPS are optional.'
-                            : '只需照片、拍摄地和授权确认，其余均为选填。照片 GPS 仅在你主动点击时在本地读取。'}
+                            ? 'A place name is enough. You can optionally read GPS from your JPEG locally or share the story behind it.'
+                            : '写个地名就够了。也可以主动读取照片里的定位，或顺手聊聊那天的故事。'}
                     </p>
                 </li>
                 <li>
-                    <i>03</i>
-                    <h3>{isEn ? 'Copyright stays with you' : '版权归你，审核后刊用'}</h3>
+                    <h3>{isEn ? 'Credit and permission' : '署名和授权'}</h3>
                     <p>
                         {isEn
-                            ? 'You retain full copyright. Submissions are reviewed by editors and never published automatically.'
-                            : '版权始终归作者所有。来稿进入编辑部审核，不自动刊登，仅用于九州志非商业展示。'}
+                            ? 'You keep the copyright. Editors verify source and permission before displaying any photo for non-commercial use.'
+                            : '版权归你。刊登前我们会核对来源和授权，仅用于九州志网站非商业展示并按意愿署名。'}
                     </p>
                 </li>
             </ol>
         </section>
     </main>
 
-    <footer class="rf-footer">
-        <div class="rf-footer-inner">
-            <a href={homeHref}>{isEn ? '← Jiuzhou' : '← 九州志'}</a>
-            <a href={atlasHref}>{isEn ? 'Index' : '山河索引'}</a>
-            <a href={toggleHref} lang={isEn ? 'zh-CN' : 'en'}>{isEn ? '中文' : 'EN'}</a>
-            <a href="#top">{isEn ? 'Top ↑' : '卷首 ↑'}</a>
+    <footer>
+        <div class="paper">
+            <a href={homeHref}>{isEn ? '← Back to Jiuzhou' : '← 回到九州志'}</a>
+            <a href="mailto:hello@jiuzhou.world">hello@jiuzhou.world</a>
         </div>
     </footer>
-    <div id="languages">
-        <a href="mailto:hello@jiuzhou.world">hello@jiuzhou.world</a>
-    </div>
 
+    <script src="/edition/contribute/postmark-place.js" defer></script>
+    <script src="/edition/contribute/postcard.js" defer></script>
     <script src="/edition/contribute/submit.js" defer></script>
 </body>
 </html>

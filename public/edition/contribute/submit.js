@@ -2,43 +2,45 @@
     const isEn = document.body.dataset.lang === 'en'
     const $ = (s) => document.querySelector(s)
 
-    const fileInput = $('#photo-input')
-    const dropZone = $('#drop-zone')
-    const headEl = $('#ct-head')
-    const stepCompose = $('#step-compose')
-    const stepDone = $('#step-done')
-    const pickerEmpty = $('#picker-empty')
-    const previewPane = $('#preview-pane')
-    const formError = $('#form-error')
+    const fileInput = $('#photo')
+    const dropZone = $('#drop')
+    const dropMount = $('#drop-mount')
+    const photoFigure = $('#photo-figure')
+    const previewImg = $('#preview')
+    const photoCredit = $('#photo-credit')
+    const composeSec = $('#compose')
+    const keepsakeSec = $('#keepsake')
 
-    const previewImg = $('#preview-img')
-    const previewInfo = $('#preview-info')
-    const form = $('#submit-form')
-    const placeInput = $('#f-place')
+    const form = $('#draft')
+    const placeInput = $('#where')
     const creditInput = $('#f-credit')
     const dateInput = $('#f-date')
     const storyInput = $('#f-story')
     const contactInput = $('#f-contact')
     const rightsInput = $('#f-rights')
-    const gpsStatus = $('#gps-status')
-    const clearGpsBtn = $('#btn-clear-gps')
+    const gpsMessage = $('#gps-message')
+    const removePinBtn = $('#remove-pin')
     const submitBtn = $('#btn-submit')
+    const formError = $('#form-error')
 
-    const postcardImg = $('#postcard-img')
+    const postcardBox = $('#postcard')
+    const artImg = $('#art')
+    const sealImg = $('#seal')
     const doneCode = $('#done-code')
-    const downloadLink = $('#btn-download')
+    const downloadLink = $('#download')
 
     const PRESET_PLACES = {
-        hangzhou: isEn ? 'Hangzhou, Zhejiang' : '浙江杭州',
-        linan: isEn ? 'Lin’an, Hangzhou' : '浙江杭州临安',
-        qingshan: isEn ? 'Qingshan Lake, Lin’an' : '浙江临安青山湖',
+        hangzhou: isEn ? 'Hangzhou, Zhejiang' : '浙江 · 杭州',
+        linan: isEn ? 'Lin’an, Hangzhou' : '浙江 · 杭州 · 临安',
+        qingshan: isEn ? 'Qingshan Lake, Lin’an' : '浙江 · 临安 · 青山湖',
         zhejiang: isEn ? 'Zhejiang' : '浙江',
-        guilin: isEn ? 'Guilin, Guangxi' : '广西桂林',
-        tianmu: isEn ? 'Mount Tianmu, Lin’an, Hangzhou' : '浙江临安天目山',
+        guilin: isEn ? 'Guilin, Guangxi' : '广西 · 桂林',
+        tianmu: isEn ? 'Mount Tianmu, Lin’an' : '浙江 · 临安 · 天目山',
     }
 
     let selectedFile = null
     let previewUrl = ''
+    let cardUrls = []
     let naturalWidth = 0
     let naturalHeight = 0
     let gpsLat = null
@@ -55,6 +57,11 @@
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
     }
 
+    function clearCardUrls() {
+        for (const u of cardUrls) URL.revokeObjectURL(u)
+        cardUrls = []
+    }
+
     function resetPhoto() {
         if (previewUrl) URL.revokeObjectURL(previewUrl)
         selectedFile = null
@@ -63,10 +70,10 @@
         naturalHeight = 0
         gpsLat = null
         gpsLng = null
-        gpsStatus.textContent = ''
-        clearGpsBtn.hidden = true
-        previewPane.hidden = true
-        pickerEmpty.hidden = false
+        gpsMessage.textContent = ''
+        removePinBtn.hidden = true
+        photoFigure.hidden = true
+        dropMount.hidden = false
     }
 
     function handleFile(file) {
@@ -89,29 +96,30 @@
         previewUrl = URL.createObjectURL(file)
         gpsLat = null
         gpsLng = null
-        gpsStatus.textContent = ''
-        clearGpsBtn.hidden = true
+        gpsMessage.textContent = ''
+        removePinBtn.hidden = true
 
         previewImg.onload = () => {
             naturalWidth = previewImg.naturalWidth || 0
             naturalHeight = previewImg.naturalHeight || 0
             const dims = naturalWidth && naturalHeight ? ` · ${naturalWidth} × ${naturalHeight}` : ''
-            previewInfo.textContent = `${file.name} (${formatSize(file.size)}${dims})`
+            photoCredit.textContent = `${file.name} (${formatSize(file.size)}${dims})`
         }
         previewImg.src = previewUrl
-        previewInfo.textContent = `${file.name} (${formatSize(file.size)})`
-        pickerEmpty.hidden = true
-        previewPane.hidden = false
+        photoCredit.textContent = `${file.name} (${formatSize(file.size)})`
+        dropMount.hidden = true
+        photoFigure.hidden = false
     }
 
-    pickerEmpty.onclick = () => fileInput.click()
-    $('#btn-change').onclick = () => fileInput.click()
-    $('#btn-another').onclick = () => {
+    dropMount.onclick = () => fileInput.click()
+    $('#choose-another').onclick = () => fileInput.click()
+    $('#again').onclick = () => {
+        clearCardUrls()
         form.reset()
         resetPhoto()
-        stepDone.hidden = true
-        headEl.hidden = false
-        stepCompose.hidden = false
+        document.body.dataset.step = 'compose'
+        keepsakeSec.hidden = true
+        composeSec.hidden = false
         window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
@@ -120,7 +128,6 @@
         fileInput.value = ''
     }
 
-    // Drag & drop anywhere on page
     let dragDepth = 0
     window.addEventListener('dragenter', (e) => {
         if (!e.dataTransfer?.types?.includes('Files')) return
@@ -142,16 +149,16 @@
         dropZone.hidden = true
         const file = e.dataTransfer?.files?.[0]
         if (file) {
-            if (!stepDone.hidden) {
-                stepDone.hidden = true
-                headEl.hidden = false
-                stepCompose.hidden = false
+            if (document.body.dataset.step === 'done') {
+                document.body.dataset.step = 'compose'
+                keepsakeSec.hidden = true
+                composeSec.hidden = false
             }
             handleFile(file)
         }
     })
 
-    // Minimal local JPEG EXIF GPS reader (runs ONLY when user clicks the button)
+    // Local JPEG EXIF GPS reader (only runs when user clicks "读取照片定位")
     async function readJpegGps(file) {
         const buf = await file.slice(0, 256 * 1024).arrayBuffer()
         const view = new DataView(buf)
@@ -220,124 +227,41 @@
         return null
     }
 
-    $('#btn-gps').onclick = async () => {
+    $('#read-gps').onclick = async () => {
         if (!selectedFile) {
-            gpsStatus.textContent = isEn ? 'Choose a photo first.' : '请先在左侧选择照片。'
+            gpsMessage.textContent = isEn ? 'Choose a photo first.' : '请先在左侧选择照片。'
             return
         }
         try {
             const coords = await readJpegGps(selectedFile)
             if (!coords) {
-                gpsStatus.textContent = isEn
-                    ? 'No GPS data found in this file.'
-                    : '这张照片里没有读取到 GPS 定位信息。'
+                gpsMessage.textContent = isEn
+                    ? 'No GPS data in this file.'
+                    : '照片中未读取到定位信息。'
                 return
             }
             gpsLat = coords.lat
             gpsLng = coords.lng
-            gpsStatus.textContent = `${coords.lat}, ${coords.lng}`
-            clearGpsBtn.hidden = false
+            gpsMessage.textContent = `${coords.lat}, ${coords.lng}`
+            removePinBtn.hidden = false
         } catch {
-            gpsStatus.textContent = isEn ? 'Could not read GPS.' : '无法读取照片定位。'
+            gpsMessage.textContent = isEn ? 'Could not read GPS.' : '无法读取照片定位。'
         }
     }
 
-    clearGpsBtn.onclick = () => {
+    removePinBtn.onclick = () => {
         gpsLat = null
         gpsLng = null
-        gpsStatus.textContent = ''
-        clearGpsBtn.hidden = true
-    }
-
-    // Generate keepsake postcard canvas
-    function renderPostcard({ code, place, credit }) {
-        const canvas = document.createElement('canvas')
-        const W = 1400
-        const H = 980
-        canvas.width = W
-        canvas.height = H
-        const ctx = canvas.getContext('2d')
-
-        ctx.fillStyle = '#f7f5ee'
-        ctx.fillRect(0, 0, W, H)
-
-        ctx.strokeStyle = 'rgba(32, 53, 46, 0.2)'
-        ctx.lineWidth = 2
-        ctx.strokeRect(26, 26, W - 52, H - 52)
-
-        const pad = 64
-        const imgW = W - pad * 2
-        const imgH = 680
-        if (previewImg.naturalWidth && previewImg.naturalHeight) {
-            const srcRatio = previewImg.naturalWidth / previewImg.naturalHeight
-            const dstRatio = imgW / imgH
-            let sx = 0,
-                sy = 0,
-                sw = previewImg.naturalWidth,
-                sh = previewImg.naturalHeight
-            if (srcRatio > dstRatio) {
-                sw = previewImg.naturalHeight * dstRatio
-                sx = (previewImg.naturalWidth - sw) / 2
-            } else {
-                sh = previewImg.naturalWidth / dstRatio
-                sy = (previewImg.naturalHeight - sh) / 2
-            }
-            ctx.drawImage(previewImg, sx, sy, sw, sh, pad, pad, imgW, imgH)
-        }
-
-        const baseY = pad + imgH + 62
-        ctx.fillStyle = '#20352e'
-        ctx.font = '500 34px "Songti SC", STSong, Georgia, serif'
-        ctx.fillText(place, pad, baseY)
-
-        const today = new Date().toISOString().slice(0, 10)
-        ctx.fillStyle = '#45574c'
-        ctx.font = '20px Georgia, "Songti SC", serif'
-        const metaLine = [credit || (isEn ? 'Reader submission' : '读者来稿'), today, code].join('  ·  ')
-        ctx.fillText(metaLine, pad, baseY + 42)
-
-        const sealX = W - pad - 68
-        const sealY = baseY - 30
-        ctx.fillStyle = '#aa3927'
-        ctx.fillRect(sealX, sealY, 68, 68)
-        ctx.strokeStyle = 'rgba(255, 242, 219, 0.72)'
-        ctx.lineWidth = 2
-        ctx.strokeRect(sealX + 5, sealY + 5, 58, 58)
-        ctx.fillStyle = '#fff3df'
-        ctx.font = '500 34px "Songti SC", STSong, serif'
-        ctx.textAlign = 'center'
-        ctx.textBaseline = 'middle'
-        ctx.fillText('九', sealX + 34, sealY + 36)
-
-        const cx = sealX - 88
-        const cy = sealY + 34
-        ctx.strokeStyle = 'rgba(170, 57, 39, 0.78)'
-        ctx.lineWidth = 2
-        ctx.beginPath()
-        ctx.arc(cx, cy, 46, 0, Math.PI * 2)
-        ctx.stroke()
-        ctx.lineWidth = 1
-        ctx.beginPath()
-        ctx.arc(cx, cy, 38, 0, Math.PI * 2)
-        ctx.stroke()
-        ctx.fillStyle = '#aa3927'
-        ctx.font = '600 12px "Songti SC", Georgia, serif'
-        ctx.fillText('九州志 · 收稿', cx, cy - 11)
-        ctx.font = '12px Georgia, serif'
-        ctx.fillText(today, cx, cy + 12)
-
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.92)
-        postcardImg.src = dataUrl
-        downloadLink.href = dataUrl
-        downloadLink.download = `jiuzhou-${code}.jpg`
+        gpsMessage.textContent = ''
+        removePinBtn.hidden = true
     }
 
     form.onsubmit = async (e) => {
         e.preventDefault()
         formError.textContent = ''
         if (!selectedFile) {
-            formError.textContent = isEn ? 'Please choose a photo first.' : '请先选择要投稿的照片。'
-            pickerEmpty.focus()
+            formError.textContent = isEn ? 'Please choose a photo first.' : '请先在左侧选择要投稿的照片。'
+            dropMount.focus()
             return
         }
         const place = placeInput.value.trim()
@@ -348,15 +272,16 @@
         }
         if (!rightsInput.checked) {
             formError.textContent = isEn
-                ? 'Please confirm that this is your own photograph and agree to non-commercial display.'
+                ? 'Please confirm this is your own photograph and agree to non-commercial display.'
                 : '请先勾选确认本人实拍与非商业展示授权。'
             rightsInput.focus()
             return
         }
 
+        const labelSpan = submitBtn.querySelector('span')
+        const origText = labelSpan.textContent
         submitBtn.disabled = true
-        const origLabel = submitBtn.textContent
-        submitBtn.textContent = isEn ? 'Uploading…' : '正在寄出…'
+        labelSpan.textContent = isEn ? 'Sending…' : '正在寄出…'
 
         try {
             const fd = new FormData()
@@ -380,18 +305,37 @@
                 throw new Error(data.error || (isEn ? 'Upload failed.' : '上传失败，请稍后重试。'))
             }
 
-            doneCode.textContent = data.code
-            renderPostcard({ code: data.code, place, credit: creditInput.value.trim() })
-            headEl.hidden = true
-            stepCompose.hidden = true
-            stepDone.hidden = false
+            // Render Codex keepsake postcard + animated SVG postmark
+            clearCardUrls()
+            const card = await window.makePostcard({
+                photo: previewImg,
+                place,
+                author: creditInput.value.trim(),
+                line: storyInput.value.trim(),
+                en: isEn,
+            })
+            const paperUrl = URL.createObjectURL(card.paper)
+            const resultUrl = URL.createObjectURL(card.result)
+            cardUrls = [paperUrl, resultUrl]
+
+            postcardBox.style.setProperty('--ratio', String(card.ratio))
+            artImg.src = paperUrl
+            sealImg.src = card.stamp
+            Object.assign(sealImg.style, card.layout)
+            downloadLink.href = resultUrl
+            downloadLink.download = `jiuzhou-${data.code}.jpg`
+            doneCode.textContent = (isEn ? 'ID · ' : '来稿编号 · ') + data.code
+
+            document.body.dataset.step = 'done'
+            composeSec.hidden = true
+            keepsakeSec.hidden = false
             window.scrollTo({ top: 0, behavior: 'smooth' })
-            $('#done-heading').focus({ preventScroll: true })
+            $('#done-title').focus({ preventScroll: true })
         } catch (err) {
             formError.textContent = err instanceof Error ? err.message : String(err)
         } finally {
             submitBtn.disabled = false
-            submitBtn.textContent = origLabel
+            labelSpan.textContent = origText
         }
     }
 })()
