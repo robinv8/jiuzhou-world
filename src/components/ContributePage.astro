@@ -30,6 +30,7 @@ const desc = isEn
     <link rel="alternate" hreflang="en" href="https://jiuzhou.world/en/contribute/" />
     <link rel="alternate" hreflang="x-default" href="https://jiuzhou.world/contribute/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <style>
         :root {
             --paper: #f8f5ec;
@@ -712,6 +713,16 @@ const desc = isEn
                             : '我确认这是本人拍摄的实景原作，版权归我所有，同意九州志非商业展示并按意愿署名。'}
                     </span>
                 </label>
+
+                <div
+                    class="cf-turnstile"
+                    data-sitekey="0x4AAAAAAG1oXDIZ9qL1eN-k"
+                    data-action="contribute"
+                    data-theme="light"
+                    data-appearance="interaction-only"
+                    data-language={isEn ? 'en' : 'zh-CN'}
+                    style="margin-bottom: 1em;"
+                ></div>
 
                 <button type="submit" class="solid send-photo" id="btn-submit">
                     <span>{isEn ? 'Send photograph' : '寄出照片'}</span>

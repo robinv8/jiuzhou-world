@@ -120,6 +120,7 @@
         document.body.dataset.step = 'compose'
         keepsakeSec.hidden = true
         composeSec.hidden = false
+        window.turnstile?.reset()
         window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
@@ -286,6 +287,8 @@
         try {
             const fd = new FormData()
             fd.append('website', ($('#f-trap')?.value || '').trim())
+            const tsToken = form.querySelector('input[name="cf-turnstile-response"]')?.value || ''
+            fd.append('cf-turnstile-response', tsToken)
             fd.append('photo', selectedFile)
             fd.append('place', place)
             fd.append('rights', '1')
@@ -334,6 +337,7 @@
             $('#done-title').focus({ preventScroll: true })
         } catch (err) {
             formError.textContent = err instanceof Error ? err.message : String(err)
+            window.turnstile?.reset()
         } finally {
             submitBtn.disabled = false
             labelSpan.textContent = origText

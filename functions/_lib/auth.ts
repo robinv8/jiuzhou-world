@@ -2,6 +2,7 @@ export interface Env {
     DB: D1Database
     PHOTOS: R2Bucket
     EDITORIAL_PASSWORD?: string
+    TURNSTILE_SECRET?: string
 }
 
 const COOKIE_NAME = 'jz_ed_session'

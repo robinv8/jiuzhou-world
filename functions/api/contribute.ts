@@ -5,6 +5,42 @@ const MAX_BYTES = 20 * 1024 * 1024 // 20 MB
 const MAX_PER_IP_HOUR = 5
 const MAX_PER_IP_DAY = 15
 const MAX_GLOBAL_DAY = 200
+const EXPECTED_TURNSTILE_ACTION = 'contribute'
+const ALLOWED_TURNSTILE_HOSTNAMES = new Set([
+    'jiuzhou.world',
+    'www.jiuzhou.world',
+    'jiuzhou-world.pages.dev',
+])
+
+async function verifyTurnstile(token: string, clientIp: string, secret?: string): Promise<boolean> {
+    if (!secret || !token || token.length > 2048) return false
+    try {
+        const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            signal: AbortSignal.timeout(10_000),
+            body: new URLSearchParams({
+                secret,
+                response: token,
+                ...(clientIp && clientIp !== 'unknown' ? { remoteip: clientIp } : {}),
+            }),
+        })
+        if (!res.ok) return false
+        const result = (await res.json()) as {
+            success?: boolean
+            action?: string
+            hostname?: string
+        }
+        return (
+            result.success === true &&
+            result.action === EXPECTED_TURNSTILE_ACTION &&
+            typeof result.hostname === 'string' &&
+            ALLOWED_TURNSTILE_HOSTNAMES.has(result.hostname)
+        )
+    } catch {
+        return false
+    }
+}
 
 const EXT_BY_MIME: Record<string, string> = {
     'image/jpeg': 'jpg',
@@ -95,6 +131,22 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
             return json({ ok: false, error: '提交未通过校验 / Invalid submission.' }, 400)
         }
 
+        // 1.5 Cloudflare Turnstile human verification (fail closed when secret is configured)
+        const clientIp = request.headers.get('cf-connecting-ip') || 'unknown'
+        const turnstileToken = cleanText(form.get('cf-turnstile-response'), 2048)
+        if (env.TURNSTILE_SECRET) {
+            const passed = await verifyTurnstile(turnstileToken, clientIp, env.TURNSTILE_SECRET)
+            if (!passed) {
+                return json(
+                    {
+                        ok: false,
+                        error: '安全校验未通过，请刷新页面后重试 / Verification failed, please refresh and try again.',
+                    },
+                    403,
+                )
+            }
+        }
+
         // 2. Validate file presence & size bounds
         const file = form.get('photo')
         if (!(file instanceof File) || file.size === 0) {
@@ -131,7 +183,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         }
 
         // 4. Privacy-preserving IP rate limiting + global daily circuit breaker
-        const clientIp = request.headers.get('cf-connecting-ip') || 'unknown'
         const salt = env.EDITORIAL_PASSWORD || 'jiuzhou-salt'
         const ipHash = (await sha256Hex(`${clientIp}:${salt}`)).slice(0, 32)
         const nowMs = Date.now()
