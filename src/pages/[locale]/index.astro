@@ -1,5 +1,5 @@
 ---
-import { edition } from "@/lib/edition"
+import { readFileSync } from "node:fs"
 import PageShell from '@/layouts/PageShell.astro'
 import Home from '@/views/Home'
 import { getPageSeo } from '@/lib/seo'
@@ -11,7 +11,11 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.locale as Lang
-if (lang === "en") return edition("issue-01", "en")
+if (lang === "en") {
+    return new Response(readFileSync("src/edition/home-en.html", "utf8"), {
+        headers: { "Content-Type": "text/html; charset=utf-8" },
+    })
+}
 const seo = getPageSeo('/')
 ---
 

@@ -1,4 +1,6 @@
 ---
-import { edition } from "@/lib/edition"
-return edition("issue-01", "zh")
+import { readFileSync } from "node:fs"
+return new Response(readFileSync("src/edition/home-zh.html", "utf8"), {
+  headers: { "Content-Type": "text/html; charset=utf-8" },
+})
 ---
