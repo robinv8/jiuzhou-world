@@ -1,0 +1,83 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import type { PageSeo } from '@/lib/seo'
+import type { Lang } from '@/i18n/config'
+import { switchLocalePath, withLocale } from '@/lib/i18n-path'
+
+interface Props {
+    seo: PageSeo
+    lang: Lang
+    volume: 'hangzhou' | 'linan'
+    title: string
+}
+
+const { seo, lang, volume, title } = Astro.props
+const isEn = lang === 'en'
+const path = withLocale(seo.path, lang)
+const base = lang === 'zh' ? '' : `/${lang}`
+
+const homeHref = withLocale('/', lang)
+const atlasHref = `${base}/#atlas`
+const zhejiangHref = withLocale('/zhejiang', lang)
+const hangzhouHref = withLocale('/hangzhou', lang)
+const linanHref = withLocale('/hangzhou/linan', lang)
+const parentHref = volume === 'linan' ? linanHref : `${hangzhouHref}#reading`
+const parentLabel = volume === 'linan' ? (isEn ? 'Lin’an' : '临安') : isEn ? 'Hangzhou' : '杭州'
+const contributeHref = withLocale('/contribute', lang)
+const toggleHref = switchLocalePath(path, isEn ? 'zh' : 'en')
+---
+
+<BaseLayout seo={seo} lang={lang} bodyClass="rf-chapter" readingFrame={true}>
+    <header class="rf-masthead">
+        <div class="rf-masthead-inner">
+            <div class="rf-crumb" aria-label={isEn ? 'Breadcrumb' : '当前位置'}>
+                <a class="rf-mark" href={homeHref} aria-label={isEn ? 'Jiuzhou home' : '九州志首页'}>
+                    <svg viewBox="0 0 56 28" aria-hidden="true">
+                        <path d="M1 23c8-2 13-19 18-15l5 6M11 23C21 21 24 2 29 2s8 16 16 19M32 18c4-2 8-10 11-8s4 10 12 12M19 24c14-6 21 6 34 1" />
+                    </svg>
+                    JIUZHOU
+                </a>
+                <span class="rf-crumb-sep" aria-hidden="true"></span>
+                <a class="rf-crumb-link" href={zhejiangHref}>{isEn ? 'Zhejiang' : '浙江'}</a>
+                <span class="rf-crumb-sep" aria-hidden="true"></span>
+                <a class="rf-crumb-link" href={hangzhouHref}>{isEn ? 'Hangzhou' : '杭州'}</a>
+                {volume === 'linan' && (
+                    <>
+                        <span class="rf-crumb-sep" aria-hidden="true"></span>
+                        <a class="rf-crumb-link" href={linanHref}>{isEn ? 'Lin’an' : '临安'}</a>
+                    </>
+                )}
+                <span class="rf-crumb-sep" aria-hidden="true"></span>
+                <span class="rf-crumb-current">{title}</span>
+            </div>
+
+            <div class="rf-masthead-actions">
+                <a class="rf-atlas-back" href={atlasHref}>{isEn ? '← Index' : '← 山河索引'}</a>
+                <a
+                    class="rf-lang-link"
+                    href={toggleHref}
+                    lang={isEn ? 'zh-CN' : 'en'}
+                    aria-label={isEn ? '切换到简体中文' : 'Switch to English'}
+                >
+                    {isEn ? '中文' : 'EN'}
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <slot />
+
+    <footer class="rf-footer">
+        <div class="rf-footer-inner">
+            <a href={parentHref}>{isEn ? `← Back to ${parentLabel}` : `← 回到${parentLabel}`}</a>
+            <a href={atlasHref}>{isEn ? 'Index' : '山河索引'}</a>
+            <a href={zhejiangHref}>{isEn ? 'Zhejiang' : '浙江'}</a>
+            <a href={contributeHref}>{isEn ? 'Photo submissions' : '摄影投稿'}</a>
+            <a href={toggleHref} lang={isEn ? 'zh-CN' : 'en'}>{isEn ? '中文' : 'EN'}</a>
+            <a href="#top">{isEn ? 'Top ↑' : '卷首 ↑'}</a>
+        </div>
+    </footer>
+    <div id="languages">
+        <a href="mailto:hello@jiuzhou.world">hello@jiuzhou.world</a>
+    </div>
+</BaseLayout>

@@ -100,6 +100,7 @@
   document.documentElement.lang=en?'en':'zh-CN'
   document.title=t(['杭州 · 九州志','Hangzhou · Jiuzhou'])
   labels.forEach(([el,pair])=>el.textContent=t(pair))
+  for(const a of all('a[data-path]'))a.href=(en?'/en':'')+a.dataset.path
   $('.real').alt=t(media.sunset.caption)
   $('.feature-lake').alt=t(media.morning.caption)
   chooseWater($('.waters .print').dataset.full)

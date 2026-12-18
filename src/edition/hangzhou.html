@@ -9,14 +9,24 @@
 <link rel="stylesheet" href="/edition/hangzhou/city.css">
 <link rel="stylesheet" href="/edition/contribute/photos.css">
 <link rel="stylesheet" href="/edition/reading.css">
+<link rel="stylesheet" href="/edition/reading-frame.css">
 </head>
-<body id="top">
+<body id="top" class="rf-edition">
 <main>
  <section id="cover" aria-labelledby="name">
   <img class="real" src="/edition/images/westlake-leifeng-2025.webp" fetchpriority="high" alt="">
   <img class="painting" alt="">
   <header>
-   <div class="crumb"><a class="brand" href="{{base}}/">JIUZHOU</a><a href="{{base}}/zhejiang/#city" data-en="Zhejiang">浙江</a></div>
+   <div class="crumb rf-crumb">
+    <a class="rf-mark" href="{{base}}/" data-path="/">
+     <svg viewBox="0 0 56 28" aria-hidden="true"><path d="M1 23c8-2 13-19 18-15l5 6M11 23C21 21 24 2 29 2s8 16 16 19M32 18c4-2 8-10 11-8s4 10 12 12M19 24c14-6 21 6 34 1"/></svg>
+     JIUZHOU
+    </a>
+    <span class="rf-crumb-sep" aria-hidden="true"></span>
+    <a class="rf-crumb-link" href="{{base}}/zhejiang/#city" data-path="/zhejiang/#city" data-en="Zhejiang">浙江</a>
+    <span class="rf-crumb-sep" aria-hidden="true"></span>
+    <span class="rf-crumb-current" data-en="Hangzhou">杭州</span>
+   </div>
    <nav>
     <a href="#shore" data-en="West Lake">湖山</a>
     <a href="#taste" data-en="Tea & food">茶味</a>
@@ -133,10 +143,27 @@
    </figure>
   </div>
  </section>
+ <section id="reading" class="rf-further">
+  <div class="paper">
+   <div class="kicker"><i>05</i><span data-en="Further reading">延伸阅读</span></div>
+   <div class="rf-further-head">
+    <h2 data-en="Six essays on Hangzhou">杭州专条</h2>
+    <p data-en="Longer notes on the lake, the canal, the hills, and the city’s deeper past.">关于湖堤、古寺、运河、良渚与茶山的六篇长文，按需慢读。</p>
+   </div>
+   <ol class="rf-further-list">
+    <li><a href="{{base}}/hangzhou/mountains/westlake/" data-path="/hangzhou/mountains/westlake/"><i>01</i><strong data-en="West Lake">西湖</strong><span data-en="How a bay became a lake, and a city grew beside it">浅海成湖，城水相依</span><b>→</b></a></li>
+    <li><a href="{{base}}/hangzhou/scenic/su-bai-causeway/" data-path="/hangzhou/scenic/su-bai-causeway/"><i>02</i><strong data-en="Su &amp; Bai Causeways">苏白二堤</strong><span data-en="Two embankments that gave the lake its inner shores">浚湖筑堤，分出里外湖光</span><b>→</b></a></li>
+    <li><a href="{{base}}/hangzhou/scenic/lingyin/" data-path="/hangzhou/scenic/lingyin/"><i>03</i><strong data-en="Lingyin">灵隐</strong><span data-en="A valley of limestone grottoes and a sixteen-hundred-year monastery">飞来峰下，云林深处</span><b>→</b></a></li>
+    <li><a href="{{base}}/hangzhou/scenic/canal/" data-path="/hangzhou/scenic/canal/"><i>04</i><strong data-en="The Grand Canal">大运河</strong><span data-en="Where the southern terminus meets Gongchen Bridge">南端止水，拱宸桥畔</span><b>→</b></a></li>
+    <li><a href="{{base}}/hangzhou/history/liangzhu/" data-path="/hangzhou/history/liangzhu/"><i>05</i><strong data-en="Liangzhu">良渚</strong><span data-en="Five thousand years of waterworks and carved jade">五千年前的水城与玉琮</span><b>→</b></a></li>
+    <li><a href="{{base}}/hangzhou/culture/tea/" data-path="/hangzhou/culture/tea/"><i>06</i><strong data-en="Longjing Tea">龙井茶</strong><span data-en="From the terraced hills behind West Lake to the spring wok">狮峰茶垄与清明一锅青</span><b>→</b></a></li>
+   </ol>
+  </div>
+ </section>
  <section id="linan" aria-labelledby="feature-title">
   <img class="feature-lake" loading="lazy" alt="">
   <div class="paper">
-   <div class="kicker"><i>05</i><span data-en="A Hangzhou feature">杭州专题</span></div>
+   <div class="kicker"><i>06</i><span data-en="A Hangzhou feature">杭州专题</span></div>
    <h2 id="feature-title" data-en="West to Lin’an">往西，去临安</h2>
    <p data-en="Beyond West Lake lies another lakeshore. Visit Qingshan Lake in Lin’an, the home district of Wuyue’s first king, then climb into the forests of Mount Tianmu.">从西湖往西，到临安的青山湖。这里是吴越王钱镠的故乡。再往山里走，天目山的石阶上覆着青苔。</p>
    <div class="feature-links">
@@ -148,8 +175,9 @@
  </section>
 </main>
 <footer><div class="paper">
- <a href="{{base}}/zhejiang/#city" data-en="← Zhejiang">← 回到浙江</a>
- <a class="photo-invite" href="{{base}}/contribute/?from=hangzhou" data-place="hangzhou" data-en="Photo submissions">摄影投稿</a>
+ <a href="{{base}}/zhejiang/#city" data-path="/zhejiang/#city" data-en="← Zhejiang">← 回到浙江</a>
+ <a href="{{base}}/#atlas" data-path="/#atlas" data-en="Index">山河索引</a>
+ <a class="photo-invite" href="{{base}}/contribute/?from=hangzhou" data-path="/contribute/?from=hangzhou" data-place="hangzhou" data-en="Photo submissions">摄影投稿</a>
  <button class="credits" data-en="Credits">图文出处</button>
  <button class="language" data-en="中文">EN</button>
  <a href="#top" data-en="Top ↑">卷首 ↑</a>

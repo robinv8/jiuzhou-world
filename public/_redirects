@@ -28,3 +28,14 @@
 /zh-hant/culture /zh-hant/hangzhou/linan/culture 301
 /zh-hant/linan /zh-hant/hangzhou/linan 301
 /zh-hant/linan/* /zh-hant/hangzhou/linan/:splat 301
+
+# Retired locale prefixes (302 temporary until new editions launch)
+/zh-hant / 302
+/zh-hant/ / 302
+/zh-hant/* /:splat 302
+/ja /en/ 302
+/ja/ /en/ 302
+/ja/* /en/:splat 302
+/ko /en/ 302
+/ko/ /en/ 302
+/ko/* /en/:splat 302

@@ -78,6 +78,7 @@
   document.documentElement.lang=language?'en':'zh-CN'
   document.title=t(['临安 · 杭州专题 · 九州志','Lin’an · Hangzhou · Jiuzhou'])
   for(const [el,pair] of labels)el.textContent=t(pair)
+  for(const a of all('a[data-path]'))a.href=(language?'/en':'')+a.dataset.path
   $('.real').alt=t(photos.linglong.caption)
   for(const btn of all('[data-full]'))print(btn,btn.dataset.full)
   showLake(lakePlate.dataset.full)

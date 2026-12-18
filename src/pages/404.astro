@@ -4,50 +4,341 @@
  * as an SPA and serves /index.html with HTTP 200 for every unmatched path.
  * Shipping this file is what makes unknown URLs return a real 404.
  */
-import '@/index.css'
-import SiteHeader from '@/components/SiteHeader'
-import SiteFooter from '@/components/SiteFooter'
-import { headerCopy } from '@/lib/header-copy'
-import { LANG_META } from '@/i18n/config'
-import { t } from '@/i18n/t'
-import { withLocale } from '@/lib/i18n-path'
-
-const lang = 'zh' as const
-const copy = headerCopy(lang, '/404')
-const siteName = t('anthology.name', lang)
-const title = `404 · ${siteName}`
-const homeHref = withLocale('/', lang)
 ---
 
 <!doctype html>
-<html lang={LANG_META[lang].htmlLang}>
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>{title}</title>
-        <meta name="robots" content="noindex, nofollow" />
-        <meta name="theme-color" content="#1f2a26" />
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link rel="stylesheet" href={LANG_META[lang].fontHref} />
-    </head>
-    <body>
-        <SiteHeader client:load copy={copy} />
-        <main>
-            <header class="mx-auto max-w-3xl px-6 pt-40 md:pt-52 pb-24 md:pb-36">
-                <p class="micro-label text-[#8ca693]">404</p>
-                <h1 class="mt-6 font-display text-5xl md:text-7xl font-semibold tracking-wide">页不存在</h1>
-                <p class="mt-10">
-                    <a
-                        href={homeHref}
-                        class="font-display text-lg tracking-[0.2em] text-[#b03a2e] transition-opacity hover:opacity-70"
-                    >
-                        {t('ui.backToOpening', lang)}
-                    </a>
-                </p>
-            </header>
-        </main>
-        <SiteFooter lang={lang} />
-    </body>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>404 · 九州志</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/edition/reading.css" />
+    <link rel="stylesheet" href="/edition/reading-frame.css" />
+    <style>
+        body.rf-404 {
+            margin: 0;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            background: var(--rf-paper);
+            color: var(--rf-ink);
+            font-family: var(--rf-serif);
+            -webkit-font-smoothing: antialiased;
+        }
+        .nf-main {
+            flex: 1;
+            width: min(87%, 1120px);
+            margin-inline: auto;
+            padding: clamp(56px, 9svh, 118px) 0 clamp(64px, 9svh, 110px);
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: clamp(32px, 6vw, 96px);
+            align-items: center;
+        }
+        .nf-copy {
+            max-width: 34rem;
+        }
+        .nf-kicker {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--rf-cinnabar);
+            font-size: 14px;
+            letter-spacing: 0.22em;
+        }
+        .nf-kicker i {
+            font: italic 18px var(--rf-latin);
+            letter-spacing: 0.06em;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .nf-kicker i::after {
+            content: "";
+            width: 34px;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.65;
+        }
+        .nf-copy h1 {
+            margin: 0.48em 0 0;
+            font-weight: 500;
+            font-size: clamp(36px, 4.4vw, 64px);
+            line-height: 1.24;
+            letter-spacing: 0.1em;
+            color: var(--rf-ink);
+        }
+        .nf-lead {
+            margin: 1.15em 0 0;
+            font-size: clamp(16px, 1.2vw, 19px);
+            line-height: 1.95;
+            letter-spacing: 0.05em;
+            color: var(--rf-dim);
+        }
+        .nf-actions {
+            margin-top: 2em;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 28px;
+        }
+        .nf-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.72em 1.55em;
+            background: var(--rf-ink);
+            color: var(--rf-paper);
+            font-size: 15px;
+            letter-spacing: 0.16em;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .nf-primary:hover {
+            background: var(--rf-cinnabar);
+        }
+        .nf-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            color: var(--rf-cinnabar);
+            font-size: 15px;
+            letter-spacing: 0.14em;
+            text-decoration: none;
+        }
+        .nf-secondary:hover {
+            text-decoration: underline;
+            text-underline-offset: 0.34em;
+        }
+        .nf-places {
+            margin-top: 2.6em;
+            padding-top: 1.6em;
+            border-top: 1px solid var(--rf-rule);
+        }
+        .nf-places-label {
+            margin: 0 0 0.85em;
+            font-size: 13px;
+            letter-spacing: 0.18em;
+            color: var(--rf-muted);
+        }
+        .nf-places-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 22px;
+        }
+        .nf-places-list a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 36px;
+            font-size: 15px;
+            letter-spacing: 0.1em;
+            color: var(--rf-ink);
+            text-decoration: none;
+        }
+        .nf-places-list a::before {
+            content: "";
+            width: 5px;
+            height: 5px;
+            transform: rotate(45deg);
+            background: var(--rf-cinnabar);
+            opacity: 0.78;
+        }
+        .nf-places-list a:hover {
+            color: var(--rf-cinnabar);
+            text-decoration: underline;
+            text-underline-offset: 0.32em;
+        }
+        .nf-plate {
+            position: relative;
+            padding: clamp(28px, 3.6vw, 48px);
+            background: var(--rf-paper-soft);
+            border: 1px solid var(--rf-rule);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+        .nf-plate svg {
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            stroke: var(--rf-ink);
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .nf-plate-caption {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            color: var(--rf-dim);
+        }
+        .nf-plate-caption::before {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--rf-rule-strong);
+            order: 1;
+        }
+        .nf-plate-caption i {
+            order: 2;
+            font: italic 13px var(--rf-latin);
+            letter-spacing: 0.04em;
+            color: var(--rf-muted);
+        }
+        .nf-seal {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            display: grid;
+            place-items: center;
+            width: 1.75em;
+            height: 1.75em;
+            background: var(--rf-cinnabar);
+            color: #fff3df;
+            outline: 1px solid rgba(255, 242, 219, 0.72);
+            outline-offset: -3px;
+            font-size: 17px;
+            line-height: 1;
+        }
+        .nf-path {
+            margin: 1.1em 0 0;
+            font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+            color: var(--rf-muted);
+            word-break: break-all;
+        }
+        html[lang="en"] body.rf-404,
+        html[lang="en"] .nf-copy h1,
+        html[lang="en"] .nf-lead,
+        html[lang="en"] .nf-primary,
+        html[lang="en"] .nf-secondary,
+        html[lang="en"] .nf-places-label,
+        html[lang="en"] .nf-places-list a {
+            font-family: var(--rf-latin);
+            letter-spacing: 0.015em;
+        }
+        @media (max-width: 860px) {
+            .nf-main {
+                grid-template-columns: 1fr;
+                padding-top: 44px;
+            }
+            .nf-plate {
+                order: -1;
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body class="rf-404">
+    <header class="rf-masthead">
+        <div class="rf-masthead-inner">
+            <div class="rf-crumb">
+                <a class="rf-mark" href="/" data-path="/">
+                    <svg viewBox="0 0 56 28" aria-hidden="true">
+                        <path d="M1 23c8-2 13-19 18-15l5 6M11 23C21 21 24 2 29 2s8 16 16 19M32 18c4-2 8-10 11-8s4 10 12 12M19 24c14-6 21 6 34 1" />
+                    </svg>
+                    JIUZHOU
+                </a>
+                <span class="rf-crumb-sep" aria-hidden="true"></span>
+                <span class="rf-crumb-current">404</span>
+            </div>
+            <div class="rf-masthead-actions">
+                <a class="rf-atlas-back" href="/#atlas" data-path="/#atlas" data-en="← Index">← 山河索引</a>
+                <button type="button" class="rf-lang-link" id="nf-toggle" data-en="中文">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="nf-main">
+        <section class="nf-copy">
+            <div class="nf-kicker">
+                <i>404</i>
+                <span data-en="Not yet mapped">此页未入卷</span>
+            </div>
+            <h1 data-en="This page is not in the book.">山河万里，<br>这一处尚未入卷。</h1>
+            <p class="nf-lead" data-en="The address may have moved, or we have not reached this place yet. You can return to the opening scroll or pick a city from the index.">
+                你访问的地址可能已迁往新版，或这片山河仍在整理之中。不妨先回到开篇，或从山河索引另选一地。
+            </p>
+            <p class="nf-path" id="nf-path" hidden></p>
+
+            <div class="nf-actions">
+                <a class="nf-primary" href="/#atlas" data-path="/#atlas" data-en="Open the Index">打开山河索引</a>
+                <a class="nf-secondary" href="/" data-path="/" data-en="Return to opening →">回到首页开篇 →</a>
+            </div>
+
+            <div class="nf-places">
+                <p class="nf-places-label" data-en="Places already in the book">已成卷之地</p>
+                <div class="nf-places-list">
+                    <a href="/guilin/" data-path="/guilin/" data-en="Guilin">桂林</a>
+                    <a href="/zhejiang/" data-path="/zhejiang/" data-en="Zhejiang">浙江</a>
+                    <a href="/hangzhou/" data-path="/hangzhou/" data-en="Hangzhou">杭州</a>
+                    <a href="/hangzhou/linan/" data-path="/hangzhou/linan/" data-en="Lin’an">临安</a>
+                    <a href="/topics/qingshan-lake/" data-path="/topics/qingshan-lake/" data-en="Qingshan Lake">青山湖</a>
+                </div>
+            </div>
+        </section>
+
+        <figure class="nf-plate" aria-hidden="true">
+            <span class="nf-seal">九</span>
+            <svg viewBox="0 0 360 220">
+                <path d="M18 164 C 58 148, 86 92, 122 108 C 146 118, 162 138, 184 146" stroke-width="1.35" opacity="0.52" />
+                <path d="M84 168 C 134 152, 164 56, 204 54 C 238 52, 266 132, 316 158" stroke-width="1.7" />
+                <path d="M214 134 C 242 118, 266 84, 290 92 C 308 98, 324 136, 344 150" stroke-width="1.25" opacity="0.65" />
+                <path d="M44 182 Q 112 172, 180 182 T 326 178" stroke-width="1.1" opacity="0.45" />
+                <path d="M96 196 Q 158 190, 224 196" stroke-width="1" opacity="0.3" />
+                <path d="M138 175 L 154 175 L 150 179 L 142 179 Z" fill="var(--rf-cinnabar)" stroke="none" opacity="0.85" />
+            </svg>
+            <figcaption class="nf-plate-caption">
+                <span data-en="Blank leaf">留白一页</span>
+                <i>Jiuzhou · 404</i>
+            </figcaption>
+        </figure>
+    </main>
+
+    <footer class="rf-footer">
+        <div class="rf-footer-inner">
+            <a href="/" data-path="/" data-en="← Jiuzhou">← 九州志</a>
+            <a href="/#atlas" data-path="/#atlas" data-en="Index">山河索引</a>
+            <a href="/contribute/" data-path="/contribute/" data-en="Photo submissions">摄影投稿</a>
+            <a href="mailto:hello@jiuzhou.world">hello@jiuzhou.world</a>
+        </div>
+    </footer>
+
+    <script is:inline>
+        (() => {
+            const nodes = [...document.querySelectorAll('[data-en]')].map((el) => [
+                el,
+                [el.innerHTML, el.dataset.en],
+            ]);
+            const links = [...document.querySelectorAll('a[data-path]')];
+            const pathEl = document.getElementById('nf-path');
+            const p = location.pathname;
+            if (p && p !== '/404' && p !== '/404.html') {
+                pathEl.textContent = p;
+                pathEl.hidden = false;
+            }
+            let en = p.startsWith('/en/') || p === '/en' ? 1 : 0;
+            function apply() {
+                document.documentElement.lang = en ? 'en' : 'zh-CN';
+                document.title = en ? '404 · Jiuzhou' : '404 · 九州志';
+                for (const [el, pair] of nodes) el.innerHTML = pair[en];
+                for (const a of links) a.href = (en ? '/en' : '') + a.dataset.path;
+            }
+            document.getElementById('nf-toggle').onclick = () => {
+                en = 1 - en;
+                apply();
+            };
+            apply();
+        })();
+    </script>
+</body>
 </html>

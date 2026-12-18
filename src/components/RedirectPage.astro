@@ -1,0 +1,50 @@
+---
+interface Props {
+    to: string
+    label?: string
+}
+
+const { to, label } = Astro.props
+const isEn = to.startsWith('/en/')
+const heading = isEn ? 'Redirecting…' : '正在前往新版页面…'
+const linkText = label ?? (isEn ? 'Continue to the new page →' : '立即前往 →')
+---
+
+<!doctype html>
+<html lang={isEn ? 'en' : 'zh-CN'}>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content={`0;url=${to}`} />
+    <link rel="canonical" href={`https://jiuzhou.world${to.split('#')[0]}`} />
+    <title>{heading}</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            background: #f7f5ee;
+            color: #20352e;
+            font: 16px/1.8 "Songti SC", STSong, Georgia, serif;
+            text-align: center;
+            padding: 24px;
+        }
+        a {
+            color: #aa3927;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+    </style>
+    <script is:inline define:vars={{ to }}>
+        location.replace(to)
+    </script>
+</head>
+<body>
+    <p>
+        {heading}<br />
+        <a href={to}>{linkText}</a>
+    </p>
+</body>
+</html>

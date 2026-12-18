@@ -48,9 +48,6 @@ export function edition(name: keyof typeof pages, lang: 'zh' | 'en') {
 <meta property="og:type" content="${name === 'issue-01' ? 'website' : 'article'}">
 <meta property="og:image" content="${origin}/edition/images/${page.cover}.webp">`
   const footer = `<div id="languages">
-    <a href="/zh-hant/" lang="zh-Hant">繁體中文</a>
-    <a href="/ja/" lang="ja">日本語</a>
-    <a href="/ko/" lang="ko">한국어</a>
     <a href="mailto:hello@jiuzhou.world">hello@jiuzhou.world</a>
   </div>`
   let html = readFileSync(`src/edition/${name}.html`,'utf8')

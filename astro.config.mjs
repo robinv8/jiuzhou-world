@@ -28,6 +28,8 @@ export default defineConfig({
         sitemap({
             filter: (page) => {
                 if (page.includes('/404')) return false
+                if (/\/(zh-hant|ja|ko)(\/|$)/.test(page)) return false
+                if (/\/hangzhou\/(linan\/)?(mountains|scenic|history|culture)\/$/.test(page)) return false
                 return ![
                     '/hangzhou/fuyang',
                     '/hangzhou/tonglu',
@@ -40,10 +42,7 @@ export default defineConfig({
                 defaultLocale: 'zh',
                 locales: {
                     zh: 'zh-CN',
-                    'zh-hant': 'zh-Hant',
                     en: 'en',
-                    ja: 'ja',
-                    ko: 'ko',
                 },
             },
         }),

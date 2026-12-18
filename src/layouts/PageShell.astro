@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import RedirectPage from '@/components/RedirectPage.astro'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import { headerCopy } from '@/lib/header-copy'
@@ -13,15 +14,31 @@ interface Props {
 }
 
 const BOOK_PATHS = new Set(['/', '/zhejiang', '/hangzhou', '/hangzhou/linan'])
+const RETIRED_LOCALES = new Set<Lang>(['zh-hant', 'ja', 'ko'])
 
 const { seo, lang } = Astro.props
 const path = withLocale(seo.path, lang)
+const basePath = stripLocale(seo.path)
+const isHangzhouChapter = /^\/hangzhou\/(mountains|scenic|history|culture)$/.test(basePath)
+const isLinanChapter = /^\/hangzhou\/linan\/(mountains|scenic|history|culture)$/.test(basePath)
+const targetLang: Lang = lang === 'en' || lang === 'ja' || lang === 'ko' ? 'en' : 'zh'
+const redirectTarget = isHangzhouChapter
+    ? `${withLocale('/hangzhou', targetLang)}#reading`
+    : isLinanChapter
+      ? `${withLocale('/hangzhou/linan', targetLang)}#reading`
+      : RETIRED_LOCALES.has(lang)
+        ? withLocale(basePath, targetLang)
+        : null
 const copy = headerCopy(lang, path)
-const hideFooter = BOOK_PATHS.has(stripLocale(seo.path))
+const hideFooter = BOOK_PATHS.has(basePath)
 ---
 
-<BaseLayout seo={seo} lang={lang}>
-    <SiteHeader client:load copy={copy} />
-    <slot />
-    {!hideFooter && <SiteFooter lang={lang} />}
-</BaseLayout>
+{redirectTarget ? (
+    <RedirectPage to={redirectTarget} />
+) : (
+    <BaseLayout seo={seo} lang={lang}>
+        <SiteHeader client:load copy={copy} />
+        <slot />
+        {!hideFooter && <SiteFooter lang={lang} />}
+    </BaseLayout>
+)}

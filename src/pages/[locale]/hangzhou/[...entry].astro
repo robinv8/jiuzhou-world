@@ -1,9 +1,12 @@
 ---
 import PageShell from '@/layouts/PageShell.astro'
+import ArticleShell from '@/layouts/ArticleShell.astro'
 import Entry from '@/views/Entry'
+import EntryReading from '@/views/EntryReading'
 import { getPageSeo } from '@/lib/seo'
 import { PREFIX_LOCALES, type Lang } from '@/i18n/config'
 import { gazetteerEntries, getEntryByHangzhouRest } from '@/i18n/entries'
+import { t } from '@/i18n/t'
 
 export function getStaticPaths() {
     return PREFIX_LOCALES.flatMap((locale) =>
@@ -22,8 +25,16 @@ if (!record) throw new Error(`[entries] unknown path /hangzhou/${rest}`)
 
 const lang = Astro.params.locale as Lang
 const seo = getPageSeo(record.path)
+const title = t(`entries.${record.slug}.title`, lang)
+const volume = record.volume === 'linan' ? 'linan' : 'hangzhou'
 ---
 
-<PageShell seo={seo} lang={lang}>
-    <Entry lang={lang} slug={record.slug} />
-</PageShell>
+{lang === 'en' ? (
+    <ArticleShell seo={seo} lang={lang} volume={volume} title={title}>
+        <EntryReading lang={lang} slug={record.slug} />
+    </ArticleShell>
+) : (
+    <PageShell seo={seo} lang={lang}>
+        <Entry lang={lang} slug={record.slug} />
+    </PageShell>
+)}

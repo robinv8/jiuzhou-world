@@ -10,13 +10,23 @@
 <link rel="stylesheet" href="/edition/linan/feature.css">
 <link rel="stylesheet" href="/edition/contribute/photos.css">
 <link rel="stylesheet" href="/edition/reading.css">
+<link rel="stylesheet" href="/edition/reading-frame.css">
 </head>
-<body id="top">
+<body id="top" class="rf-edition">
 <main>
  <section id="cover" aria-labelledby="name">
   <img class="real" src="/edition/images/linglong-2025.webp" fetchpriority="high" alt="">
   <header>
-   <div class="crumb"><a class="brand" href="{{base}}/">JIUZHOU</a><a href="{{base}}/hangzhou/#linan" data-en="Hangzhou">杭州</a></div>
+   <div class="crumb rf-crumb">
+    <a class="rf-mark" href="{{base}}/" data-path="/">
+     <svg viewBox="0 0 56 28" aria-hidden="true"><path d="M1 23c8-2 13-19 18-15l5 6M11 23C21 21 24 2 29 2s8 16 16 19M32 18c4-2 8-10 11-8s4 10 12 12M19 24c14-6 21 6 34 1"/></svg>
+     JIUZHOU
+    </a>
+    <span class="rf-crumb-sep" aria-hidden="true"></span>
+    <a class="rf-crumb-link" href="{{base}}/hangzhou/#linan" data-path="/hangzhou/#linan" data-en="Hangzhou">杭州</a>
+    <span class="rf-crumb-sep" aria-hidden="true"></span>
+    <span class="rf-crumb-current" data-en="Lin’an">临安</span>
+   </div>
    <nav>
     <a href="#qingshan" data-en="Qingshan Lake">青山湖</a>
     <a href="#forest" data-en="Mount Tianmu">天目山</a>
@@ -143,10 +153,26 @@
    </div>
   </div>
  </section>
+ <section id="reading" class="rf-further">
+  <div class="paper">
+   <div class="kicker"><i>05</i><span data-en="Further reading">延伸阅读</span></div>
+   <div class="rf-further-head">
+    <h2 data-en="Four essays on Lin’an">临安专条</h2>
+    <p data-en="Longer notes on Mount Tianmu, Zhinan Village, King Qian Liu, and the local gazetteers.">关于天目山、指南村、吴越王钱镠与临安三志的四篇长文。</p>
+   </div>
+   <ol class="rf-further-list">
+    <li><a href="{{base}}/hangzhou/linan/mountains/tianmu/" data-path="/hangzhou/linan/mountains/tianmu/"><i>01</i><strong data-en="Mount Tianmu">天目山</strong><span data-en="Ancient cedars and cloud forests west of the city">大树华盖，苍翠入云</span><b>→</b></a></li>
+    <li><a href="{{base}}/hangzhou/linan/scenic/zhinan/" data-path="/hangzhou/linan/scenic/zhinan/"><i>02</i><strong data-en="Zhinan Village">指南村</strong><span data-en="Terraces and centuries-old ginkgos on a mountain ridge">梯田古杏，山脊村落</span><b>→</b></a></li>
+    <li><a href="{{base}}/hangzhou/linan/history/qian-liu/" data-path="/hangzhou/linan/history/qian-liu/"><i>03</i><strong data-en="Qian Liu">钱镠</strong><span data-en="From Lin’an’s hills to the founder of the Wuyue kingdom">保境安民，吴越开国</span><b>→</b></a></li>
+    <li><a href="{{base}}/hangzhou/linan/history/linan-gazetteers/" data-path="/hangzhou/linan/history/linan-gazetteers/"><i>04</i><strong data-en="The Lin’an Gazetteers">临安三志</strong><span data-en="How Song-dynasty records preserved a capital’s streets">乾道、淳祐、咸淳三部旧志</span><b>→</b></a></li>
+   </ol>
+  </div>
+ </section>
 </main>
 <footer><div class="paper">
- <a href="{{base}}/hangzhou/#linan" data-en="← Hangzhou">← 回到杭州</a>
- <a class="photo-invite" href="{{base}}/contribute/?from=linan" data-place="linan" data-en="Photo submissions">摄影投稿</a>
+ <a href="{{base}}/hangzhou/#linan" data-path="/hangzhou/#linan" data-en="← Hangzhou">← 回到杭州</a>
+ <a href="{{base}}/#atlas" data-path="/#atlas" data-en="Index">山河索引</a>
+ <a class="photo-invite" href="{{base}}/contribute/?from=linan" data-path="/contribute/?from=linan" data-place="linan" data-en="Photo submissions">摄影投稿</a>
  <button class="credits" data-en="Sources">图文出处</button>
  <button class="language" data-en="中文">EN</button>
  <a href="#top" data-en="Top ↑">卷首 ↑</a>

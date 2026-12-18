@@ -14,9 +14,11 @@ import { t } from '@/i18n/t'
 interface Props {
     seo: PageSeo
     lang?: Lang
+    bodyClass?: string
+    readingFrame?: boolean
 }
 
-const { seo, lang = 'zh' } = Astro.props
+const { seo, lang = 'zh', bodyClass, readingFrame = false } = Astro.props
 const title = t(`seo.${seo.key}.title`, lang)
 const description = t(`seo.${seo.key}.description`, lang)
 const siteName = t('anthology.name', lang)
@@ -58,8 +60,14 @@ const indexable = isPublishedPath(seo.path)
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImage} />
 
-        <meta name="theme-color" content="#1f2a26" />
+        <meta name="theme-color" content={readingFrame ? '#f7f5ee' : '#1f2a26'} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        {readingFrame && (
+            <>
+                <link rel="stylesheet" href="/edition/reading.css" />
+                <link rel="stylesheet" href="/edition/reading-frame.css" />
+            </>
+        )}
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,7 +86,7 @@ const indexable = isPublishedPath(seo.path)
             gtag('config', 'G-J12WBYEXR2');
         </script>
     </head>
-    <body>
+    <body id="top" class={bodyClass}>
         <slot />
         {import.meta.env.DEV && (
             <script>
